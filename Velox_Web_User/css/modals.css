@@ -1,0 +1,68 @@
+/* ══════════════════════════════════════
+   MODALS — sheet, handle, contacts,
+            keypad, bank list, bill cats
+   ══════════════════════════════════════ */
+
+.modal-screen {
+  position: fixed; inset: 0; background: rgba(26,39,64,.35); z-index: 200;
+  display: none; align-items: flex-end; backdrop-filter: blur(4px);
+}
+.modal-screen.active { display: flex; }
+.modal-sheet {
+  background: var(--surface); border-radius: 28px 28px 0 0; width: 100%;
+  padding: 2rem 1.5rem 3rem; animation: slideUp .35s ease;
+  max-height: 90vh; overflow-y: auto; box-shadow: 0 -8px 40px rgba(0,0,0,.12);
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: none; } }
+.modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 1.5rem; }
+.modal-title  { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text); }
+
+/* Contact list */
+.contact-list { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.5rem; }
+.contact-item {
+  background: var(--surface2); border-radius: 14px; padding: .9rem 1rem;
+  display: flex; align-items: center; gap: 1rem; cursor: pointer;
+  border: 1.5px solid var(--border); transition: border-color .2s;
+}
+.contact-item:hover, .contact-item.selected { border-color: var(--accent); background: var(--accent-glow); }
+.contact-avatar {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; color: #fff; flex-shrink: 0;
+}
+.contact-info  { flex: 1; }
+.contact-name  { font-size: .9rem; font-weight: 500; color: var(--text); }
+.contact-num   { font-size: .78rem; color: var(--text-muted); margin-top: .1rem; }
+
+/* Amount display + keypad */
+.amount-display { text-align: center; padding: 1.5rem 0; }
+.amount-display .curr { color: var(--text-muted); font-size: 1.2rem; vertical-align: super; }
+.amount-display input { background: none; border: none; color: var(--text); font-family: var(--font-head); font-size: 3rem; font-weight: 800; text-align: center; width: 100%; outline: none; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1rem 0; }
+.key { background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 1rem; font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; cursor: pointer; transition: background .2s; }
+.key:hover { background: var(--border); }
+.key.special { color: var(--accent); }
+
+/* Fee row */
+.fee-row { display: flex; justify-content: space-between; color: var(--text-muted); font-size: .85rem; padding: .5rem 0; border-top: 1px solid var(--border); margin-top: .75rem; }
+.fee-row strong { color: var(--text); }
+
+/* Bank list */
+.bank-list { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.5rem; }
+.bank-item {
+  background: var(--surface2); border-radius: 14px; padding: 1rem;
+  display: flex; align-items: center; gap: 1rem; cursor: pointer;
+  border: 1.5px solid var(--border); transition: border-color .2s;
+}
+.bank-item:hover, .bank-item.selected { border-color: var(--accent); background: var(--accent-glow); }
+.bank-logo { width: 44px; height: 44px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; color: var(--accent); text-align: center; line-height: 1.2; flex-shrink: 0; }
+.bank-name { flex: 1; font-size: .9rem; font-weight: 500; color: var(--text); }
+.bank-fee  { font-size: .78rem; color: var(--text-muted); }
+
+/* Bill categories */
+.bill-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1.5rem; }
+.bill-cat  { background: var(--surface2); border-radius: 14px; padding: 1rem .5rem; text-align: center; cursor: pointer; border: 1.5px solid var(--border); transition: border-color .2s; }
+.bill-cat:hover, .bill-cat.selected { border-color: var(--accent); background: var(--accent-glow); }
+.bill-cat-icon  { font-size: 1.5rem; margin-bottom: .4rem; }
+.bill-cat-label { font-size: .7rem; color: var(--text-muted); }

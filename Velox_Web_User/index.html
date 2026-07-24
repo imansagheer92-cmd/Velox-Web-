@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velox – Pakistan's Smartest Wallet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <!-- ═══ STYLES — split by concern ═══ -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Screens are injected here by js/templates.js -->
+  <div id="screens-root"></div>
+
+  <!-- Modals & toast are injected here by js/templates.js -->
+  <div id="modals-root"></div>
+
+  <!-- Auth loading overlay — shown until Firebase resolves session -->
+  <div id="auth-loader" style="position:fixed;inset:0;background:var(--bg,#f5f3ff);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;">
+    <img src="logo_bg.png" alt="Velox" style="width:90px;margin-bottom:1rem;animation:floatLogo 2s ease-in-out infinite;">
+    <div style="width:36px;height:36px;border:3px solid #e4dcff;border-top-color:#6B3FC8;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+    <style>
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes floatLogo { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    </style>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- ═══ Firebase Init + App Bootstrap ═══ -->
+  <script type="module">
+    import { initializeApp }  from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import { getAuth }        from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+    import { getFirestore }   from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+    // Firebase web config is intentionally public — security is enforced
+    // by Firestore security rules and Firebase Auth, not by this key.
+    const firebaseConfig = {
+      apiKey:            "AIzaSyAoDNvkRdZki1jyIdvc-79dDB_nM3xONd8",
+      authDomain:        "velox-9c2e4.firebaseapp.com",
+      projectId:         "velox-9c2e4",
+      storageBucket:     "velox-9c2e4.firebasestorage.app",
+      messagingSenderId: "427726294489",
+      appId:             "1:427726294489:web:264bc59b91c4cee2331dc8",
+      measurementId:     "G-69LTDNQKYH"
+    };
+
+    const app   = initializeApp(firebaseConfig);
+    window.db   = getFirestore(app);
+    window.auth = getAuth(app);
+
+    await import('./js/bootstrap.js');
+  </script>
+</body>
+</html>

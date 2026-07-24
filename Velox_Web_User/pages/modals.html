@@ -1,0 +1,925 @@
+<!-- ═══════════════════════ MODAL: VELOX TRANSFER ═══════════════════════ -->
+<div class="modal-screen" id="veloxTransferModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Velox Transfer 📤</div>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1rem;">Instant, free transfer to any Velox user.</p>
+    <div class="form-group">
+      <label>Recipient's Velox ID / Phone Number</label>
+      <input class="form-control" type="text" id="veloxRecipient" placeholder="03XXXXXXXXX or VX-XXXXX" oninput="validateVeloxRecipient()" maxlength="11" autocomplete="off">
+      <p class="field-hint" id="veloxRecipientHint"></p>
+    </div>
+    <div class="form-group">
+      <label>Amount (PKR)</label>
+      <div class="amount-display">
+        <span class="curr">PKR</span>
+        <input type="number" id="veloxAmount" placeholder="0" min="1" oninput="validateVeloxAmount()">
+      </div>
+      <p class="field-hint" id="veloxAmountHint"></p>
+    </div>
+    <div class="form-group">
+      <label>Remarks (Optional)</label>
+      <input class="form-control" type="text" id="veloxRemarks" placeholder="e.g. Rent, dinner split...">
+    </div>
+    <div class="fee-row"><span>Transfer Fee</span><strong style="color:#22a06b">FREE</strong></div>
+    <div class="fee-row"><span>Transfer Limit</span><strong>PKR 50,000 / day</strong></div>
+    <button class="btn-primary" style="margin-top:1rem" onclick="executeVeloxTransfer()">Send Now →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('veloxTransferModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: BANK TRANSFER (IBFT) ═══════════════════════ -->
+<div class="modal-screen" id="bankTransferModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Bank Transfer 🏦</div>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1rem;">IBFT transfer to any bank account in Pakistan.</p>
+    <div class="form-group">
+      <label>Recipient Bank</label>
+      <select class="form-control" id="ibftBank">
+        <option value="">Select bank</option>
+        <option>HBL Bank</option>
+        <option>MCB Bank</option>
+        <option>UBL Bank</option>
+        <option>Meezan Bank</option>
+        <option>Allied Bank</option>
+        <option>Bank Alfalah</option>
+        <option>Habib Metro</option>
+        <option>Faysal Bank</option>
+        <option>Standard Chartered</option>
+        <option>Askari Bank</option>
+        <option>Bank of Punjab</option>
+        <option>Silk Bank</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Account Number / IBAN</label>
+      <input class="form-control" type="text" id="ibftIban" placeholder="PK36SCBL0000001123456702" maxlength="34" oninput="this.value=this.value.toUpperCase()">
+      <p class="field-hint" id="ibftIbanHint"></p>
+    </div>
+    <div class="form-group">
+      <label>Account Title</label>
+      <input class="form-control" type="text" id="ibftTitle" placeholder="e.g. Ali Hassan">
+    </div>
+    <div class="form-group">
+      <label>Amount (PKR)</label>
+      <div class="amount-display">
+        <span class="curr">PKR</span>
+        <input type="number" id="ibftAmount" placeholder="0" min="1" oninput="validateIBFTAmount()">
+      </div>
+      <p class="field-hint" id="ibftAmountHint"></p>
+    </div>
+    <div class="form-group">
+      <label>Payment Purpose</label>
+      <select class="form-control" id="ibftPurpose">
+        <option value="">Select purpose</option>
+        <option>Family Support</option>
+        <option>Business Payment</option>
+        <option>Rent</option>
+        <option>Salary</option>
+        <option>Goods / Services</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="fee-row"><span>Transfer Fee</span><strong style="color:#22a06b">FREE (IBFT)</strong></div>
+    <div class="fee-row"><span>Processing Time</span><strong>Within 2 hours</strong></div>
+    <button class="btn-primary" style="margin-top:1rem" onclick="executeIBFT()">Transfer Now →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('bankTransferModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: WALLET TRANSFER ═══════════════════════ -->
+<div class="modal-screen" id="walletTransferModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Wallet Transfer 📲</div>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1rem;">Send to Easypaisa, JazzCash or other mobile wallets.</p>
+    <div class="form-group">
+      <label>Select Wallet</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-bottom:.5rem;">
+        <div onclick="selectWalletProvider(this,'Easypaisa')" class="bill-cat wallet-opt" style="padding:.75rem .5rem;">
+          <div class="bill-cat-icon" style="font-size:1.4rem;">💚</div>
+          <div class="bill-cat-label" style="font-size:.75rem;">Easypaisa</div>
+        </div>
+        <div onclick="selectWalletProvider(this,'JazzCash')" class="bill-cat wallet-opt" style="padding:.75rem .5rem;">
+          <div class="bill-cat-icon" style="font-size:1.4rem;">🔴</div>
+          <div class="bill-cat-label" style="font-size:.75rem;">JazzCash</div>
+        </div>
+        <div onclick="selectWalletProvider(this,'SadaPay')" class="bill-cat wallet-opt" style="padding:.75rem .5rem;">
+          <div class="bill-cat-icon" style="font-size:1.4rem;">🟣</div>
+          <div class="bill-cat-label" style="font-size:.75rem;">SadaPay</div>
+        </div>
+        <div onclick="selectWalletProvider(this,'NayaPay')" class="bill-cat wallet-opt" style="padding:.75rem .5rem;">
+          <div class="bill-cat-icon" style="font-size:1.4rem;">🔵</div>
+          <div class="bill-cat-label" style="font-size:.75rem;">NayaPay</div>
+        </div>
+        <div onclick="selectWalletProvider(this,'UPaisa')" class="bill-cat wallet-opt" style="padding:.75rem .5rem;">
+          <div class="bill-cat-icon" style="font-size:1.4rem;">🟠</div>
+          <div class="bill-cat-label" style="font-size:.75rem;">UPaisa</div>
+        </div>
+        <div onclick="selectWalletProvider(this,'HBL Konnect')" class="bill-cat wallet-opt" style="padding:.75rem .5rem;">
+          <div class="bill-cat-icon" style="font-size:1.4rem;">🏦</div>
+          <div class="bill-cat-label" style="font-size:.75rem;">HBL Konnect</div>
+        </div>
+      </div>
+      <input type="hidden" id="walletProvider">
+    </div>
+    <div class="form-group">
+      <label>Recipient Mobile Number</label>
+      <input class="form-control" type="tel" id="walletPhone" placeholder="03XXXXXXXXX" maxlength="11">
+      <p class="field-hint" id="walletPhoneHint"></p>
+    </div>
+    <div class="form-group">
+      <label>Amount (PKR)</label>
+      <div class="amount-display">
+        <span class="curr">PKR</span>
+        <input type="number" id="walletAmount" placeholder="0" min="1" oninput="validateWalletAmount()">
+      </div>
+      <p class="field-hint" id="walletAmountHint"></p>
+    </div>
+    <div class="fee-row"><span>Transfer Fee</span><strong style="color:var(--warning)">PKR 25 flat</strong></div>
+    <div class="fee-row"><span>Processing Time</span><strong>Instant</strong></div>
+    <button class="btn-primary" style="margin-top:1rem" onclick="executeWalletTransfer()">Send Now →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('walletTransferModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: REQUEST MONEY ═══════════════════════ -->
+<div class="modal-screen" id="requestModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Request Money 📥</div>
+    <div class="form-group">
+      <label>Request From</label>
+      <input class="form-control" type="text" placeholder="Name, phone or Velox ID">
+    </div>
+    <div class="amount-display">
+      <span class="curr">PKR</span>
+      <input type="number" id="reqAmount" placeholder="0" min="1">
+    </div>
+    <div class="keypad">
+      <button class="key" onclick="appendKey('reqAmount','1')">1</button>
+      <button class="key" onclick="appendKey('reqAmount','2')">2</button>
+      <button class="key" onclick="appendKey('reqAmount','3')">3</button>
+      <button class="key" onclick="appendKey('reqAmount','4')">4</button>
+      <button class="key" onclick="appendKey('reqAmount','5')">5</button>
+      <button class="key" onclick="appendKey('reqAmount','6')">6</button>
+      <button class="key" onclick="appendKey('reqAmount','7')">7</button>
+      <button class="key" onclick="appendKey('reqAmount','8')">8</button>
+      <button class="key" onclick="appendKey('reqAmount','9')">9</button>
+      <button class="key special" onclick="appendKey('reqAmount','000')">000</button>
+      <button class="key" onclick="appendKey('reqAmount','0')">0</button>
+      <button class="key special" onclick="deleteKey('reqAmount')">⌫</button>
+    </div>
+    <div class="form-group" style="margin-top:.5rem">
+      <label>Note (Optional)</label>
+      <input class="form-control" type="text" placeholder="What's it for?">
+    </div>
+    <button class="btn-primary" style="margin-top:.75rem" onclick="showToast('Request sent successfully!'); closeModal('requestModal')">Send Request →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('requestModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: MOBILE TOP-UP ═══════════════════════ -->
+<div class="modal-screen" id="topupModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Mobile Top-up 📱</div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input class="form-control" type="tel" id="topupNum" placeholder="+92 3XX XXXXXXX">
+    </div>
+    <div class="form-group">
+      <label>Network</label>
+      <select class="form-control" id="topupNet">
+        <option value="">Select Network</option>
+        <option>Jazz / Warid</option>
+        <option>Telenor</option>
+        <option>Zong</option>
+        <option>Ufone</option>
+        <option>SCOM</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Package / Amount</label>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-bottom:.75rem;">
+        <div class="bill-cat" onclick="selectTopup(this,100)"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">PKR 100</div></div>
+        <div class="bill-cat" onclick="selectTopup(this,200)"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">PKR 200</div></div>
+        <div class="bill-cat" onclick="selectTopup(this,300)"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">PKR 300</div></div>
+        <div class="bill-cat" onclick="selectTopup(this,500)"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">PKR 500</div></div>
+        <div class="bill-cat" onclick="selectTopup(this,1000)"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">PKR 1,000</div></div>
+        <div class="bill-cat" onclick="selectTopup(this,'custom')"><div class="bill-cat-label" style="font-size:.85rem; color:var(--accent); font-weight:600;">Custom</div></div>
+      </div>
+      <input class="form-control" type="number" id="topupAmt" placeholder="Or enter custom amount">
+    </div>
+    <div class="fee-row"><span>Cashback</span><strong style="color:var(--accent)">5% (on Jazz)</strong></div>
+    <button class="btn-primary" style="margin-top:1rem" onclick="executeTopup()">Recharge Now →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('topupModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: BILL PAYMENT ═══════════════════════ -->
+<div class="modal-screen" id="billModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Pay Bills 🧾</div>
+    <div class="bill-cats">
+      <div class="bill-cat" onclick="selectBill(this,'electricity')"><div class="bill-cat-icon">💡</div><div class="bill-cat-label">Electricity</div></div>
+      <div class="bill-cat" onclick="selectBill(this,'gas')"><div class="bill-cat-icon">🔥</div><div class="bill-cat-label">Gas</div></div>
+      <div class="bill-cat" onclick="selectBill(this,'water')"><div class="bill-cat-icon">💧</div><div class="bill-cat-label">Water</div></div>
+      <div class="bill-cat" onclick="selectBill(this,'internet')"><div class="bill-cat-icon">🌐</div><div class="bill-cat-label">Internet</div></div>
+      <div class="bill-cat" onclick="selectBill(this,'landline')"><div class="bill-cat-icon">☎️</div><div class="bill-cat-label">Landline</div></div>
+      <div class="bill-cat" onclick="selectBill(this,'tax')"><div class="bill-cat-icon">📄</div><div class="bill-cat-label">Tax/Challan</div></div>
+    </div>
+    <div class="form-group">
+      <label>Company / Provider</label>
+      <select class="form-control" id="billProvider">
+        <option value="">Select provider</option>
+        <option>LESCO</option><option>MEPCO</option><option>FESCO</option><option>HESCO</option>
+        <option>SSGC</option><option>SNGPL</option>
+        <option>PTCL</option><option>Nayatel</option><option>StormFiber</option>
+        <option>Karachi Water Board</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Consumer / Reference Number</label>
+      <input class="form-control" type="text" id="billRef" placeholder="Enter reference number">
+    </div>
+    <div id="billDetails" style="display:none; background:var(--surface); border-radius:14px; padding:1rem; margin-bottom:1rem;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;"><span style="color:var(--text-muted); font-size:.85rem;">Customer Name</span><strong id="billName" style="font-size:.85rem;">—</strong></div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;"><span style="color:var(--text-muted); font-size:.85rem;">Bill Amount</span><strong id="billAmt" style="font-size:.9rem; color:var(--accent);">—</strong></div>
+      <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted); font-size:.85rem;">Due Date</span><strong id="billDue" style="font-size:.85rem;">—</strong></div>
+    </div>
+    <button class="btn-primary" onclick="fetchBill()">Fetch Bill</button>
+    <button class="btn-primary" id="payBillBtn" style="display:none; margin-top:.75rem; background:linear-gradient(135deg,var(--warning),#E89800); color:var(--bg);" onclick="executeBill()">Pay Bill Now →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('billModal')">Cancel</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ MODAL: PIN CONFIRM ═══════════════════════ -->
+<div class="modal-screen" id="pinConfirmModal">
+  <div class="modal-sheet" style="text-align:center;">
+    <div class="modal-handle"></div>
+    <div style="font-size:2.5rem; margin-bottom:1rem;">🔐</div>
+    <div class="modal-title">Confirm PIN</div>
+    <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.5rem;">Enter your 4-digit transaction PIN</p>
+    <div class="pin-inputs" style="justify-content:center; gap:1rem;">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="txpin1">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="txpin2">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="txpin3">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="txpin4">
+    </div>
+    <p style="font-size:.78rem; color:var(--text-muted); margin-top:1rem;">Enter your 4-digit transaction PIN to confirm</p>
+    <button class="btn-primary" style="margin-top:1.5rem" onclick="completeTxn()">Confirm →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('pinConfirmModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: SUCCESS TXN ═══════════════════════ -->
+<div class="modal-screen" id="txnSuccessModal">
+  <div class="modal-sheet" style="text-align:center;">
+    <div class="modal-handle"></div>
+    <div style="width:80px; height:80px; background:var(--accent-glow); border:2px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.5rem; margin:0 auto 1.25rem;">✅</div>
+    <div class="modal-title">Transaction Successful!</div>
+    <p style="color:var(--text-muted); font-size:.9rem; margin:.5rem 0 1.5rem;" id="txnSuccessMsg">Your transaction was completed.</p>
+    <div style="background:var(--surface); border-radius:14px; padding:1.25rem; text-align:left; margin-bottom:1.5rem;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:.6rem;"><span style="color:var(--text-muted); font-size:.83rem;">Amount</span><strong id="txnSuccessAmt" style="color:var(--accent)">PKR 0</strong></div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:.6rem;"><span style="color:var(--text-muted); font-size:.83rem;">Reference</span><strong id="txnRef" style="font-size:.83rem;">VX-TXN-XXXXX</strong></div>
+      <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted); font-size:.83rem;">Status</span><span class="tag-verified">✓ Completed</span></div>
+    </div>
+    <button class="btn-primary" onclick="closeModal('txnSuccessModal')">Done</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="downloadReceipt()">Download Receipt</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ TOAST ═══════════════════════ -->
+<div id="toast">🎉 Action successful</div>
+
+<!-- ═══════════════════════ MODAL: NANO LOANS ═══════════════════════ -->
+<div class="modal-screen" id="loanModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Nano Loans 🏷️</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:.6rem; margin-bottom:1.25rem;">
+      <div style="background:var(--accent-glow); border:1.5px solid var(--accent); border-radius:12px; padding:.75rem; text-align:center;">
+        <div style="font-family:var(--font-head); font-weight:800; color:var(--accent); font-size:1rem;">50K</div>
+        <div style="font-size:.7rem; color:var(--text-muted);">Max Limit</div>
+      </div>
+      <div style="background:var(--surface2); border:1.5px solid var(--border); border-radius:12px; padding:.75rem; text-align:center;">
+        <div style="font-family:var(--font-head); font-weight:800; color:var(--warning); font-size:1rem;">2.5%</div>
+        <div style="font-size:.7rem; color:var(--text-muted);">Monthly Rate</div>
+      </div>
+      <div style="background:var(--surface2); border:1.5px solid var(--border); border-radius:12px; padding:.75rem; text-align:center;">
+        <div style="font-family:var(--font-head); font-weight:800; color:var(--accent); font-size:1rem;">Instant</div>
+        <div style="font-size:.7rem; color:var(--text-muted);">Disbursal</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Loan Amount (PKR 1,000 – 50,000)</label>
+      <input class="form-control" type="number" id="loanAmt" placeholder="e.g. 10000" min="1000" max="50000" oninput="calcLoanEMI()">
+    </div>
+    <div class="form-group">
+      <label>Repayment Tenure</label>
+      <select class="form-control" id="loanTenure" onchange="calcLoanEMI()">
+        <option value="3">3 Months</option>
+        <option value="6">6 Months</option>
+        <option value="12">12 Months</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Loan Purpose</label>
+      <select class="form-control" id="loanPurpose">
+        <option value="">Select purpose</option>
+        <option>Medical Emergency</option>
+        <option>Business / Shop</option>
+        <option>Education</option>
+        <option>Home Repair</option>
+        <option>Personal / Other</option>
+      </select>
+    </div>
+    <div id="loanEMIBox" style="display:none; background:var(--surface); border-radius:14px; padding:1rem; margin-bottom:1rem;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;"><span style="color:var(--text-muted); font-size:.85rem;">Monthly EMI</span><strong id="loanEMI" style="color:var(--accent)">—</strong></div>
+      <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted); font-size:.85rem;">Total Payable</span><strong id="loanTotal">—</strong></div>
+    </div>
+    <button class="btn-primary" onclick="applyLoan()">Apply for Loan →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('loanModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: DTH / CABLE ═══════════════════════ -->
+<div class="modal-screen" id="dthModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">DTH / Cable Recharge 📺</div>
+    <div class="form-group">
+      <label>Provider</label>
+      <select class="form-control" id="dthProvider">
+        <option value="">Select provider</option>
+        <option>Nayatel</option>
+        <option>StarzPlay</option>
+        <option>PTCL Smart TV</option>
+        <option>Dish Network</option>
+        <option>Transworld Home</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Subscriber ID / Account No.</label>
+      <input class="form-control" type="text" id="dthSubId" placeholder="Enter your subscriber ID">
+    </div>
+    <div class="form-group">
+      <label>Package</label>
+      <select class="form-control" id="dthPackage">
+        <option value="">Select package</option>
+        <option value="basic">Basic — PKR 500/month</option>
+        <option value="standard">Standard — PKR 900/month</option>
+        <option value="premium">Premium — PKR 1,500/month</option>
+        <option value="ultra">Ultra 4K — PKR 2,200/month</option>
+      </select>
+    </div>
+    <div class="fee-row"><span>Cashback</span><strong style="color:var(--accent)">2% on all DTH payments</strong></div>
+    <button class="btn-primary" style="margin-top:1rem" onclick="executeDTH()">Pay & Recharge →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('dthModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: DONATIONS ═══════════════════════ -->
+<div class="modal-screen" id="donationModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Donate 🤲</div>
+    <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.25rem;">100% of your donation goes to the cause. Velox charges zero fees.</p>
+    <div class="form-group">
+      <label>Organisation</label>
+      <select class="form-control" id="donateOrg">
+        <option value="">Select organisation</option>
+        <option>Edhi Foundation</option>
+        <option>Saylani Welfare</option>
+        <option>Shaukat Khanum</option>
+        <option>Akhuwat Foundation</option>
+        <option>Al-Khidmat Foundation</option>
+        <option>JDC Foundation</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Cause</label>
+      <select class="form-control" id="donateCause">
+        <option value="">Select cause</option>
+        <option>Flood Relief</option>
+        <option>Cancer Treatment</option>
+        <option>Orphan Support</option>
+        <option>Food & Ration</option>
+        <option>Education</option>
+        <option>General Fund</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Amount (PKR)</label>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-bottom:.75rem;">
+        <div class="bill-cat" onclick="document.getElementById('donateAmt').value=100; this.closest('.form-group').querySelectorAll('.bill-cat').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">100</div></div>
+        <div class="bill-cat" onclick="document.getElementById('donateAmt').value=500; this.closest('.form-group').querySelectorAll('.bill-cat').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">500</div></div>
+        <div class="bill-cat" onclick="document.getElementById('donateAmt').value=1000; this.closest('.form-group').querySelectorAll('.bill-cat').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">1,000</div></div>
+        <div class="bill-cat" onclick="document.getElementById('donateAmt').value=5000; this.closest('.form-group').querySelectorAll('.bill-cat').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')"><div class="bill-cat-label" style="font-size:.85rem; color:var(--text); font-weight:600;">5,000</div></div>
+      </div>
+      <input class="form-control" type="number" id="donateAmt" placeholder="Or enter custom amount">
+    </div>
+    <button class="btn-primary" onclick="executeDonate()">Donate Now 🤲</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('donationModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: PERSONAL INFO ═══════════════════════ -->
+<div class="modal-screen" id="personalInfoModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Personal Info 👤</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input class="form-control" id="piFirst" type="text" placeholder="Ali">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input class="form-control" id="piLast" type="text" placeholder="Hassan">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input class="form-control" id="piEmail" type="email" placeholder="ali@example.com" readonly style="opacity:.6;">
+      <p style="font-size:.75rem; color:var(--text-muted); margin-top:.3rem;">🔒 Email cannot be changed after registration.</p>
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input class="form-control" id="piPhone" type="tel" placeholder="03001234567" readonly style="opacity:.6;">
+      <p style="font-size:.75rem; color:var(--text-muted); margin-top:.3rem;">📵 Phone number cannot be changed here. Contact support.</p>
+    </div>
+    <div class="form-group">
+      <label>CNIC Number</label>
+      <input class="form-control" type="text" placeholder="XXXXX-XXXXXXX-X" readonly style="opacity:.6;" value="35202-XXXXXXX-X">
+      <p style="font-size:.75rem; color:var(--text-muted); margin-top:.3rem;">🔒 CNIC is locked after KYC verification.</p>
+    </div>
+    <button class="btn-primary" style="margin-top:.5rem" onclick="savePersonalInfo()">Save Changes ✓</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('personalInfoModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: CARDS ═══════════════════════ -->
+<div class="modal-screen" id="virtualCardModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">My Cards 💳</div>
+
+    <!-- Card tabs -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-bottom:1.25rem;">
+      <button class="card-tab active" onclick="switchCard('mastercard',this)" style="padding:.5rem;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent-glow);font-size:.75rem;font-weight:600;color:var(--accent);cursor:pointer;">Mastercard</button>
+      <button class="card-tab" onclick="switchCard('paypak',this)" style="padding:.5rem;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);font-size:.75rem;font-weight:600;color:var(--text-muted);cursor:pointer;">PayPak</button>
+      <button class="card-tab" onclick="switchCard('virtual',this)" style="padding:.5rem;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);font-size:.75rem;font-weight:600;color:var(--text-muted);cursor:pointer;">Virtual</button>
+    </div>
+
+    <!-- Mastercard Debit -->
+    <div id="card-mastercard">
+      <div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:20px;padding:1.75rem;margin-bottom:1rem;position:relative;overflow:hidden;">
+        <div style="position:absolute;width:140px;height:140px;background:rgba(235,0,27,.15);border-radius:50%;bottom:-30px;right:20px;"></div>
+        <div style="position:absolute;width:100px;height:100px;background:rgba(255,163,0,.12);border-radius:50%;bottom:-10px;right:70px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <span style="font-family:var(--font-head);font-weight:800;color:#fff;font-size:1.1rem;">Velox</span>
+          <div style="display:flex;gap:-6px;"><div style="width:28px;height:28px;background:#eb001b;border-radius:50%;opacity:.9;"></div><div style="width:28px;height:28px;background:#f79e1b;border-radius:50%;opacity:.9;margin-left:-10px;"></div></div>
+        </div>
+        <div style="font-family:monospace;color:#fff;font-size:1rem;letter-spacing:.15em;margin-bottom:1.25rem;" id="mc-number">5412  ••••  ••••  ••••</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+          <div><div style="color:rgba(255,255,255,.5);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;">Card Holder</div><div style="color:#fff;font-size:.85rem;font-weight:600;" id="mc-name">ALI HASSAN</div></div>
+          <div style="text-align:right;"><div style="color:rgba(255,255,255,.5);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;">Expires</div><div style="color:#fff;font-size:.85rem;font-weight:600;" id="mc-expiry">••/••</div></div>
+        </div>
+        <div style="margin-top:.75rem;font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:.05em;">DEBIT</div>
+      </div>
+      <div style="background:var(--surface);border-radius:14px;padding:1rem;margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;"><span style="color:var(--text-muted);font-size:.83rem;">Status</span><span id="mc-status-label" style="font-weight:600;font-size:.83rem;color:#22a06b;">● Active</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;"><span style="color:var(--text-muted);font-size:.83rem;">Daily Limit</span><strong style="font-size:.83rem;">PKR 100,000</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);font-size:.83rem;">CVV</span><span><strong id="mc-cvv" style="font-size:.83rem;">•••</strong> <span style="color:var(--accent);font-size:.75rem;cursor:pointer;" onclick="toggleCvv('mc-cvv','mc-cvv-val')">Reveal</span></span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+        <button class="btn-outline" onclick="toggleFreezeCard('mastercard')">❄️ Freeze</button>
+        <button class="btn-outline" style="border-color:var(--danger);color:var(--danger);" onclick="blockCard('mastercard')">🚫 Block</button>
+      </div>
+    </div>
+
+    <!-- PayPak -->
+    <div id="card-paypak" style="display:none;">
+      <div style="background:linear-gradient(135deg,#006633,#009944);border-radius:20px;padding:1.75rem;margin-bottom:1rem;position:relative;overflow:hidden;">
+        <div style="position:absolute;width:130px;height:130px;background:rgba(255,255,255,.07);border-radius:50%;top:-30px;right:-20px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <span style="font-family:var(--font-head);font-weight:800;color:#fff;font-size:1.1rem;">Velox</span>
+          <span style="color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.05em;">PayPak</span>
+        </div>
+        <div style="font-family:monospace;color:#fff;font-size:1rem;letter-spacing:.15em;margin-bottom:1.25rem;" id="pp-number">9200  ••••  ••••  ••••</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+          <div><div style="color:rgba(255,255,255,.5);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;">Card Holder</div><div style="color:#fff;font-size:.85rem;font-weight:600;" id="pp-name">ALI HASSAN</div></div>
+          <div style="text-align:right;"><div style="color:rgba(255,255,255,.5);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;">Expires</div><div style="color:#fff;font-size:.85rem;font-weight:600;" id="pp-expiry">••/••</div></div>
+        </div>
+        <div style="margin-top:.75rem;font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:.05em;">DOMESTIC DEBIT</div>
+      </div>
+      <div style="background:var(--surface);border-radius:14px;padding:1rem;margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;"><span style="color:var(--text-muted);font-size:.83rem;">Status</span><span id="pp-status-label" style="font-weight:600;font-size:.83rem;color:#22a06b;">● Active</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;"><span style="color:var(--text-muted);font-size:.83rem;">Daily Limit</span><strong style="font-size:.83rem;">PKR 50,000</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);font-size:.83rem;">CVV</span><span><strong id="pp-cvv" style="font-size:.83rem;">•••</strong> <span style="color:var(--accent);font-size:.75rem;cursor:pointer;" onclick="toggleCvv('pp-cvv','pp-cvv-val')">Reveal</span></span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+        <button class="btn-outline" onclick="toggleFreezeCard('paypak')">❄️ Freeze</button>
+        <button class="btn-outline" style="border-color:var(--danger);color:var(--danger);" onclick="blockCard('paypak')">🚫 Block</button>
+      </div>
+    </div>
+
+    <!-- Virtual Debit -->
+    <div id="card-virtual" style="display:none;">
+      <div style="background:linear-gradient(135deg,#8B6FD8,#4A2FA8);border-radius:20px;padding:1.75rem;margin-bottom:1rem;position:relative;overflow:hidden;">
+        <div style="position:absolute;width:160px;height:160px;background:rgba(255,255,255,.08);border-radius:50%;top:-40px;right:-40px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <span style="font-family:var(--font-head);font-weight:800;color:#fff;font-size:1.1rem;">Velox</span>
+          <span style="color:rgba(255,255,255,.8);font-size:.75rem;font-weight:600;">VIRTUAL</span>
+        </div>
+        <div style="font-family:monospace;color:#fff;font-size:1rem;letter-spacing:.15em;margin-bottom:1.25rem;" id="vc-number">4756  ••••  ••••  ••••</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+          <div><div style="color:rgba(255,255,255,.5);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;">Card Holder</div><div style="color:#fff;font-size:.85rem;font-weight:600;" id="vc-name">ALI HASSAN</div></div>
+          <div style="text-align:right;"><div style="color:rgba(255,255,255,.5);font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;">Expires</div><div style="color:#fff;font-size:.85rem;font-weight:600;" id="vc-expiry">••/••</div></div>
+        </div>
+        <div style="margin-top:.75rem;font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:.05em;">ONLINE USE ONLY</div>
+      </div>
+      <div style="background:var(--surface);border-radius:14px;padding:1rem;margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;"><span style="color:var(--text-muted);font-size:.83rem;">Status</span><span id="vc-status-label" style="font-weight:600;font-size:.83rem;color:#22a06b;">● Active</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;"><span style="color:var(--text-muted);font-size:.83rem;">Daily Limit</span><strong style="font-size:.83rem;">PKR 25,000</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);font-size:.83rem;">CVV</span><span><strong id="vc-cvv" style="font-size:.83rem;">•••</strong> <span style="color:var(--accent);font-size:.75rem;cursor:pointer;" onclick="toggleCvv('vc-cvv','vc-cvv-val')">Reveal</span></span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+        <button class="btn-outline" onclick="toggleFreezeCard('virtual')">❄️ Freeze</button>
+        <button class="btn-outline" style="border-color:var(--danger);color:var(--danger);" onclick="blockCard('virtual')">🚫 Block</button>
+      </div>
+    </div>
+
+    <button class="btn-outline" style="margin-top:1rem;" onclick="closeModal('virtualCardModal')">Close</button>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: CHANGE PIN ═══════════════════════ -->
+<div class="modal-screen" id="changePinModal">
+  <div class="modal-sheet" style="text-align:center;">
+    <div class="modal-handle"></div>
+    <div style="font-size:2.2rem; margin-bottom:.5rem;">🔐</div>
+    <div class="modal-title">Change Transaction PIN</div>
+    <p style="color:var(--text-muted); font-size:.85rem; margin-bottom:1.5rem;">Enter your current PIN, then set a new one.</p>
+    <p style="font-size:.8rem; font-weight:600; margin-bottom:.5rem; text-align:left;">Current PIN</p>
+    <div class="pin-inputs" style="gap:1rem;">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpCur1">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpCur2">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpCur3">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpCur4">
+    </div>
+    <p style="font-size:.8rem; font-weight:600; margin:.75rem 0 .5rem; text-align:left;">New PIN</p>
+    <div class="pin-inputs" style="gap:1rem;">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpNew1">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpNew2">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpNew3">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpNew4">
+    </div>
+    <p style="font-size:.8rem; font-weight:600; margin:.75rem 0 .5rem; text-align:left;">Confirm New PIN</p>
+    <div class="pin-inputs" style="gap:1rem;">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpCnf1">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpCnf2">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpCnf3">
+      <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpCnf4">
+    </div>
+    <button class="btn-primary" style="margin-top:1.5rem" onclick="saveNewPin()">Update PIN →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('changePinModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: HELP CENTER ═══════════════════════ -->
+<div class="modal-screen" id="helpModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+      <div class="modal-title" style="margin-bottom:0;">Help Center ❓</div>
+      <button onclick="closeModal('helpModal')" style="background:var(--surface2);border:none;border-radius:50%;width:32px;height:32px;font-size:1.1rem;cursor:pointer;color:var(--text-muted);display:flex;align-items:center;justify-content:center;line-height:1;">✕</button>
+    </div>
+    <div style="background:var(--surface2); border-radius:14px; padding:.75rem 1rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:.75rem;">
+      <span style="font-size:1.2rem;">🔍</span>
+      <input class="form-control" type="text" placeholder="Search FAQs…" style="background:transparent; border:none; padding:0; box-shadow:none;" oninput="filterFAQ(this.value)">
+    </div>
+    <div id="faqList">
+      <details style="background:var(--surface); border-radius:12px; padding:1rem; margin-bottom:.6rem; border:1px solid var(--border);" class="faq-item" data-q="how do i send money transfer">
+        <summary style="cursor:pointer; font-weight:600; font-size:.9rem; list-style:none;">💸 How do I send money?</summary>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-top:.75rem; line-height:1.6;">Go to Home → tap <strong>Send</strong>. Select a contact or enter a phone number / IBAN. Enter the amount and confirm with your PIN. Transfers within Velox are instant and free.</p>
+      </details>
+      <details style="background:var(--surface); border-radius:12px; padding:1rem; margin-bottom:.6rem; border:1px solid var(--border);" class="faq-item" data-q="forgot pin reset transaction">
+        <summary style="cursor:pointer; font-weight:600; font-size:.9rem; list-style:none;">🔐 I forgot my transaction PIN.</summary>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-top:.75rem; line-height:1.6;">Go to Profile → Security → <strong>Change Transaction PIN</strong>. You'll need your current PIN. If you've completely forgotten it, contact our support team at <strong>0800-00835</strong> (toll-free).</p>
+      </details>
+      <details style="background:var(--surface); border-radius:12px; padding:1rem; margin-bottom:.6rem; border:1px solid var(--border);" class="faq-item" data-q="add money top up wallet balance">
+        <summary style="cursor:pointer; font-weight:600; font-size:.9rem; list-style:none;">🏦 How do I add money to my wallet?</summary>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-top:.75rem; line-height:1.6;">Tap <strong>Add Money</strong> on the home screen. Select your bank (HBL, MCB, UBL etc.) and enter the amount. Funds are credited within seconds via IBFT.</p>
+      </details>
+      <details style="background:var(--surface); border-radius:12px; padding:1rem; margin-bottom:.6rem; border:1px solid var(--border);" class="faq-item" data-q="transaction failed deducted refund">
+        <summary style="cursor:pointer; font-weight:600; font-size:.9rem; list-style:none;">❌ My transaction failed but money was deducted.</summary>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-top:.75rem; line-height:1.6;">Failed transactions are automatically reversed within <strong>2–4 hours</strong>. If the amount is not refunded in 24 hours, raise a dispute via the Help Center or call <strong>0800-00835</strong>.</p>
+      </details>
+      <details style="background:var(--surface); border-radius:12px; padding:1rem; margin-bottom:.6rem; border:1px solid var(--border);" class="faq-item" data-q="daily limit increase kyc level">
+        <summary style="cursor:pointer; font-weight:600; font-size:.9rem; list-style:none;">📊 How do I increase my daily limit?</summary>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-top:.75rem; line-height:1.6;">Complete Level 2 KYC by uploading a selfie and proof of income. Level 2 raises your daily transaction limit from <strong>PKR 50,000</strong> to <strong>PKR 200,000</strong>.</p>
+      </details>
+      <details style="background:var(--surface); border-radius:12px; padding:1rem; margin-bottom:.6rem; border:1px solid var(--border);" class="faq-item" data-q="nano loan apply eligibility credit">
+        <summary style="cursor:pointer; font-weight:600; font-size:.9rem; list-style:none;">🏷️ Am I eligible for a Nano Loan?</summary>
+        <p style="color:var(--text-muted); font-size:.85rem; margin-top:.75rem; line-height:1.6;">To qualify, you need a <strong>verified Velox account (KYC Level 1)</strong> and at least 3 months of wallet activity. Loan limits increase with your transaction history and credit score.</p>
+      </details>
+    </div>
+    <div style="background:var(--surface2); border-radius:14px; padding:1rem; margin-top:.75rem; text-align:center;">
+      <p style="font-size:.85rem; color:var(--text-muted); margin-bottom:.5rem;">Still need help?</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:.6rem;">
+        <button class="btn-outline" style="font-size:.82rem; padding:.7rem;" onclick="showToast('Calling 0800-00835…')">📞 Call Us</button>
+        <button class="btn-primary" style="font-size:.82rem; padding:.7rem;" onclick="showToast('Opening WhatsApp support…')">💬 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: SAVE / SAVINGS ═══════════════════════ -->
+<div class="modal-screen" id="saveModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Savings Vault 💰</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem;">
+      <div style="background:var(--accent-glow);border:1.5px solid var(--accent);border-radius:14px;padding:1rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:.3rem;">🏦</div>
+        <div style="font-family:var(--font-head);font-weight:800;color:var(--accent);font-size:1.1rem;" id="savingsBalance">PKR 0</div>
+        <div style="font-size:.72rem;color:var(--text-muted);margin-top:.2rem;">Total Saved</div>
+      </div>
+      <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;padding:1rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:.3rem;">📈</div>
+        <div style="font-family:var(--font-head);font-weight:800;color:#22a06b;font-size:1.1rem;" id="savingsProfit">PKR 0</div>
+        <div style="font-size:.72rem;color:var(--text-muted);margin-top:.2rem;">Profit Earned (8% p.a.)</div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border-radius:14px;padding:1rem;margin-bottom:1.25rem;">
+      <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;font-weight:600;">AUTO-SAVE RULE</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:.9rem;">Save 5% of every credit</span>
+        <label style="position:relative;display:inline-block;width:44px;height:24px;">
+          <input type="checkbox" id="autoSaveToggle" style="opacity:0;width:0;height:0;" onchange="toggleAutoSave(this)">
+          <span id="autoSaveSlider" style="position:absolute;cursor:pointer;inset:0;background:var(--border);border-radius:24px;transition:.3s;"></span>
+          <span id="autoSaveKnob" style="position:absolute;content:'';height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;"></span>
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Deposit Amount (PKR)</label>
+      <input class="form-control" type="number" id="saveDepositAmt" placeholder="e.g. 2000" min="100">
+    </div>
+    <button class="btn-primary" onclick="executeSaveDeposit()">Add to Vault →</button>
+    <button class="btn-outline" style="margin-top:.75rem;border-color:var(--warning);color:var(--warning);" onclick="executeSaveWithdraw()">Withdraw from Vault</button>
+    <button class="btn-outline" style="margin-top:.75rem;" onclick="closeModal('saveModal')">Close</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: INSURANCE ═══════════════════════ -->
+<div class="modal-screen" id="insuranceModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Insurance Plans 🛡️</div>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1.25rem;">Protect yourself and your loved ones. Premiums deducted from Velox wallet.</p>
+    <div id="insurancePlanList" style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.25rem;">
+      <div class="ins-plan" data-plan="basic" data-premium="299" onclick="selectInsurancePlan(this)" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem;cursor:pointer;transition:border-color .2s;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;">
+          <span style="font-weight:700;font-size:.95rem;">🩺 Health Basic</span>
+          <span style="font-family:var(--font-head);font-weight:800;color:var(--accent);">PKR 299<span style="font-size:.7rem;font-weight:400;color:var(--text-muted);">/mo</span></span>
+        </div>
+        <div style="font-size:.78rem;color:var(--text-muted);">OPD cover up to PKR 50K · 1 person · Includes lab tests</div>
+      </div>
+      <div class="ins-plan" data-plan="family" data-premium="799" onclick="selectInsurancePlan(this)" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem;cursor:pointer;transition:border-color .2s;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;">
+          <span style="font-weight:700;font-size:.95rem;">👨‍👩‍👧 Family Health</span>
+          <span style="font-family:var(--font-head);font-weight:800;color:var(--accent);">PKR 799<span style="font-size:.7rem;font-weight:400;color:var(--text-muted);">/mo</span></span>
+        </div>
+        <div style="font-size:.78rem;color:var(--text-muted);">IPD + OPD up to PKR 2L · Up to 4 members · Hospital cashless</div>
+      </div>
+      <div class="ins-plan" data-plan="life" data-premium="199" onclick="selectInsurancePlan(this)" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem;cursor:pointer;transition:border-color .2s;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;">
+          <span style="font-weight:700;font-size:.95rem;">❤️ Life Cover</span>
+          <span style="font-family:var(--font-head);font-weight:800;color:var(--accent);">PKR 199<span style="font-size:.7rem;font-weight:400;color:var(--text-muted);">/mo</span></span>
+        </div>
+        <div style="font-size:.78rem;color:var(--text-muted);">Life cover PKR 5 Lakh · Accidental disability · No medicals</div>
+      </div>
+      <div class="ins-plan" data-plan="accident" data-premium="99" onclick="selectInsurancePlan(this)" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem;cursor:pointer;transition:border-color .2s;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;">
+          <span style="font-weight:700;font-size:.95rem;">⚡ Accident Shield</span>
+          <span style="font-family:var(--font-head);font-weight:800;color:var(--accent);">PKR 99<span style="font-size:.7rem;font-weight:400;color:var(--text-muted);">/mo</span></span>
+        </div>
+        <div style="font-size:.78rem;color:var(--text-muted);">Accidental injury cover · Emergency hospitalisation · Ambulance</div>
+      </div>
+    </div>
+    <div id="insSelectedBox" style="display:none;background:var(--accent-glow);border:1.5px solid var(--accent);border-radius:12px;padding:.85rem;margin-bottom:1rem;">
+      <div style="display:flex;justify-content:space-between;"><span style="font-size:.85rem;color:var(--text-muted);">Selected Plan</span><strong id="insSelectedName" style="font-size:.85rem;">—</strong></div>
+      <div style="display:flex;justify-content:space-between;margin-top:.4rem;"><span style="font-size:.85rem;color:var(--text-muted);">Monthly Premium</span><strong id="insSelectedPremium" style="color:var(--accent);">—</strong></div>
+    </div>
+    <button class="btn-primary" onclick="executeInsurance()">Subscribe Now →</button>
+    <button class="btn-outline" style="margin-top:.75rem;" onclick="closeModal('insuranceModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: SWIFTSHOP ═══════════════════════ -->
+<div class="modal-screen" id="shopModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">SwiftShop 🛍️</div>
+    <div style="background:linear-gradient(135deg,#8B6FD8,#4A2FA8);border-radius:14px;padding:1rem;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><div style="color:rgba(255,255,255,.8);font-size:.75rem;">Cashback Balance</div><div style="font-family:var(--font-head);font-weight:800;color:#fff;font-size:1.3rem;" id="shopCashback">PKR 0</div></div>
+      <div style="font-size:2rem;">🎁</div>
+    </div>
+    <div style="font-size:.8rem;font-weight:600;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem;">Featured Stores</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem;">
+      <div onclick="selectShopStore(this,'Daraz','10')" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem;text-align:center;cursor:pointer;transition:border-color .2s;" class="shop-store">
+        <div style="font-size:1.8rem;margin-bottom:.4rem;">🛒</div>
+        <div style="font-weight:700;font-size:.85rem;">Daraz</div>
+        <div style="font-size:.72rem;color:var(--accent);margin-top:.2rem;">10% cashback</div>
+      </div>
+      <div onclick="selectShopStore(this,'Foodpanda','8')" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem;text-align:center;cursor:pointer;transition:border-color .2s;" class="shop-store">
+        <div style="font-size:1.8rem;margin-bottom:.4rem;">🍔</div>
+        <div style="font-weight:700;font-size:.85rem;">Foodpanda</div>
+        <div style="font-size:.72rem;color:var(--accent);margin-top:.2rem;">8% cashback</div>
+      </div>
+      <div onclick="selectShopStore(this,'Careem','6')" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem;text-align:center;cursor:pointer;transition:border-color .2s;" class="shop-store">
+        <div style="font-size:1.8rem;margin-bottom:.4rem;">🚗</div>
+        <div style="font-weight:700;font-size:.85rem;">Careem</div>
+        <div style="font-size:.72rem;color:var(--accent);margin-top:.2rem;">6% cashback</div>
+      </div>
+      <div onclick="selectShopStore(this,'Goto','12')" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:1rem;text-align:center;cursor:pointer;transition:border-color .2s;" class="shop-store">
+        <div style="font-size:1.8rem;margin-bottom:.4rem;">📦</div>
+        <div style="font-weight:700;font-size:.85rem;">Goto</div>
+        <div style="font-size:.72rem;color:var(--accent);margin-top:.2rem;">12% cashback</div>
+      </div>
+    </div>
+    <div id="shopStoreBox" style="display:none;background:var(--surface2);border-radius:12px;padding:1rem;margin-bottom:1rem;">
+      <div style="font-weight:600;margin-bottom:.75rem;" id="shopStoreName">Pay at Store</div>
+      <div class="form-group" style="margin-bottom:.75rem;">
+        <label>Amount to Pay (PKR)</label>
+        <input class="form-control" type="number" id="shopAmt" placeholder="e.g. 1500" min="1" oninput="calcShopCashback()">
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.85rem;"><span style="color:var(--text-muted);">You'll earn</span><strong id="shopEarnCashback" style="color:var(--accent);">PKR 0</strong></div>
+    </div>
+    <button class="btn-primary" id="shopPayBtn" style="display:none;" onclick="executeShopPay()">Pay & Earn Cashback →</button>
+    <button class="btn-outline" style="margin-top:.75rem;" onclick="closeModal('shopModal')">Close</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: LINKED BANKS ═══════════════════════ -->
+<div class="modal-screen" id="linkedBanksModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Linked Bank Accounts 🏦</div>
+    <div id="linkedBankList" style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.25rem;">
+      <p id="noBanksMsg" style="color:var(--text-muted);font-size:.85rem;padding:.5rem 0;">No linked banks yet.</p>
+    </div>
+    <div style="font-size:.8rem;font-weight:600;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem;">Add New Bank</div>
+    <div class="form-group">
+      <label>Bank Name</label>
+      <select class="form-control" id="newBankName">
+        <option value="">Select bank</option>
+        <option>HBL Bank</option><option>MCB Bank</option><option>UBL Bank</option>
+        <option>Meezan Bank</option><option>Allied Bank</option><option>Bank Alfalah</option>
+        <option>Habib Metro</option><option>Faysal Bank</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Account Number / IBAN</label>
+      <input class="form-control" type="text" id="newBankIban" placeholder="PK36SCBL0000001123456702" maxlength="34">
+    </div>
+    <div class="form-group">
+      <label>Account Title</label>
+      <input class="form-control" type="text" id="newBankTitle" placeholder="e.g. Ali Hassan">
+    </div>
+    <button class="btn-primary" onclick="addLinkedBank()">Link Bank Account →</button>
+    <button class="btn-outline" style="margin-top:.75rem;" onclick="closeModal('linkedBanksModal')">Close</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: BIOMETRIC ═══════════════════════ -->
+<div class="modal-screen" id="biometricModal">
+  <div class="modal-sheet" style="text-align:center;">
+    <div class="modal-handle"></div>
+    <div style="font-size:3rem;margin-bottom:.75rem;">🫆</div>
+    <div class="modal-title">Biometric Authentication</div>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1.5rem;line-height:1.6;">Use Face ID or Fingerprint to log in faster and authorise payments without typing your PIN.</p>
+    <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem;">
+      <div style="background:var(--surface);border-radius:14px;padding:1rem;display:flex;align-items:center;gap:1rem;border:1.5px solid var(--border);">
+        <span style="font-size:1.5rem;">👆</span>
+        <div style="flex:1;text-align:left;"><div style="font-weight:600;font-size:.9rem;">Fingerprint</div><div style="font-size:.78rem;color:var(--text-muted);">Touch sensor login & payments</div></div>
+        <label style="position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0;">
+          <input type="checkbox" id="fingerprintToggle" onchange="saveBiometricPref('fingerprint',this)">
+          <span style="position:absolute;cursor:pointer;inset:0;background:var(--border);border-radius:24px;transition:.3s;" id="fpSlider"></span>
+          <span style="position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;" id="fpKnob"></span>
+        </label>
+      </div>
+      <div style="background:var(--surface);border-radius:14px;padding:1rem;display:flex;align-items:center;gap:1rem;border:1.5px solid var(--border);">
+        <span style="font-size:1.5rem;">🤳</span>
+        <div style="flex:1;text-align:left;"><div style="font-weight:600;font-size:.9rem;">Face ID</div><div style="font-size:.78rem;color:var(--text-muted);">Camera-based face recognition</div></div>
+        <label style="position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0;">
+          <input type="checkbox" id="faceIdToggle" onchange="saveBiometricPref('faceid',this)">
+          <span style="position:absolute;cursor:pointer;inset:0;background:var(--border);border-radius:24px;transition:.3s;" id="fiSlider"></span>
+          <span style="position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;" id="fiKnob"></span>
+        </label>
+      </div>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:.85rem;margin-bottom:1.25rem;font-size:.8rem;color:var(--text-muted);line-height:1.6;">
+      🔒 Your biometric data never leaves your device. Velox uses your phone's secure enclave only.
+    </div>
+    <button class="btn-primary" onclick="closeModal('biometricModal')">Save Settings</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: TWO-FACTOR AUTH ═══════════════════════ -->
+<div class="modal-screen" id="twoFAModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Two-Factor Authentication 🛡️</div>
+    <div id="twoFAStatus" style="display:flex;align-items:center;gap:1rem;background:var(--surface);border-radius:14px;padding:1rem;margin-bottom:1.25rem;border:1.5px solid var(--border);">
+      <span style="font-size:1.8rem;" id="twoFAIcon">🔓</span>
+      <div style="flex:1;"><div style="font-weight:600;font-size:.9rem;" id="twoFAStatusTitle">2FA is Disabled</div><div style="font-size:.78rem;color:var(--text-muted);" id="twoFAStatusDesc">Your account has basic protection only</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.25rem;">
+      <div style="background:var(--surface);border-radius:14px;padding:1rem;border:1.5px solid var(--border);display:flex;align-items:center;gap:1rem;cursor:pointer;" onclick="select2FAMethod('sms')" id="twoFA_sms">
+        <span style="font-size:1.4rem;">📱</span>
+        <div style="flex:1;"><div style="font-weight:600;font-size:.9rem;">SMS OTP</div><div style="font-size:.78rem;color:var(--text-muted);">6-digit code sent to your phone</div></div>
+        <span id="check_sms" style="color:var(--accent);display:none;">✓</span>
+      </div>
+      <div style="background:var(--surface);border-radius:14px;padding:1rem;border:1.5px solid var(--border);display:flex;align-items:center;gap:1rem;cursor:pointer;" onclick="select2FAMethod('email')" id="twoFA_email">
+        <span style="font-size:1.4rem;">📧</span>
+        <div style="flex:1;"><div style="font-weight:600;font-size:.9rem;">Email OTP</div><div style="font-size:.78rem;color:var(--text-muted);">6-digit code sent to your email</div></div>
+        <span id="check_email" style="color:var(--accent);display:none;">✓</span>
+      </div>
+      <div style="background:var(--surface);border-radius:14px;padding:1rem;border:1.5px solid var(--border);display:flex;align-items:center;gap:1rem;cursor:pointer;" onclick="select2FAMethod('app')" id="twoFA_app">
+        <span style="font-size:1.4rem;">🔑</span>
+        <div style="flex:1;"><div style="font-weight:600;font-size:.9rem;">Authenticator App</div><div style="font-size:.78rem;color:var(--text-muted);">Google Authenticator / Authy</div></div>
+        <span id="check_app" style="color:var(--accent);display:none;">✓</span>
+      </div>
+    </div>
+    <button class="btn-primary" id="twoFAEnableBtn" onclick="toggle2FA()">Enable 2FA →</button>
+    <button class="btn-outline" style="margin-top:.75rem;" onclick="closeModal('twoFAModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL: LIVE CHAT ═══════════════════════ -->
+<div class="modal-screen" id="liveChatModal">
+  <div class="modal-sheet" style="height:85vh;display:flex;flex-direction:column;padding-bottom:1.5rem;">
+    <div class="modal-handle"></div>
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
+      <div style="width:42px;height:42px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🤖</div>
+      <div><div style="font-weight:700;font-size:.95rem;">Velox Support</div><div style="font-size:.75rem;color:#22a06b;">● Online · Typically replies instantly</div></div>
+      <button onclick="closeModal('liveChatModal')" style="margin-left:auto;background:var(--surface2);border:none;border-radius:10px;width:32px;height:32px;cursor:pointer;font-size:1rem;">✕</button>
+    </div>
+    <div id="chatMessages" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.75rem;padding:.25rem 0;margin-bottom:.75rem;">
+      <div style="display:flex;gap:.6rem;align-items:flex-end;">
+        <div style="width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;">🤖</div>
+        <div style="background:var(--surface);border-radius:14px 14px 14px 2px;padding:.75rem 1rem;max-width:78%;font-size:.85rem;line-height:1.5;border:1px solid var(--border);">
+          Hi! I'm the Velox support assistant. How can I help you today? 😊<br><br>
+          <span style="font-size:.78rem;color:var(--text-muted);">You can ask about transactions, limits, KYC, loans, or anything else.</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-left:38px;">
+        <span onclick="sendQuickReply(this)" style="background:var(--accent-glow);border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:.35rem .8rem;font-size:.78rem;cursor:pointer;">Transaction failed</span>
+        <span onclick="sendQuickReply(this)" style="background:var(--accent-glow);border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:.35rem .8rem;font-size:.78rem;cursor:pointer;">Forgot PIN</span>
+        <span onclick="sendQuickReply(this)" style="background:var(--accent-glow);border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:.35rem .8rem;font-size:.78rem;cursor:pointer;">Increase limit</span>
+        <span onclick="sendQuickReply(this)" style="background:var(--accent-glow);border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:.35rem .8rem;font-size:.78rem;cursor:pointer;">KYC status</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:.6rem;align-items:center;">
+      <input class="form-control" id="chatInput" type="text" placeholder="Type a message…" style="flex:1;" onkeydown="if(event.key==='Enter') sendChatMsg()">
+      <button onclick="sendChatMsg()" style="background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;border-radius:12px;width:44px;height:44px;color:#fff;font-size:1.1rem;cursor:pointer;flex-shrink:0;">➤</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ═══════════════════════ MODAL: STRIPE TOP-UP ═══════════════════════ -->
+<div class="modal-screen" id="stripeTopupModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Top-up Wallet 💳</div>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1.25rem;">Add money using any debit or credit card. Secured by Stripe.</p>
+    <div class="form-group">
+      <label>Select Amount (PKR)</label>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.75rem;">
+        <button class="topup-amt-btn" data-amount="500"   onclick="selectTopupAmount(this)" style="padding:.75rem .5rem;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text);">PKR 500</button>
+        <button class="topup-amt-btn" data-amount="1000"  onclick="selectTopupAmount(this)" style="padding:.75rem .5rem;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text);">PKR 1,000</button>
+        <button class="topup-amt-btn" data-amount="2000"  onclick="selectTopupAmount(this)" style="padding:.75rem .5rem;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text);">PKR 2,000</button>
+        <button class="topup-amt-btn" data-amount="5000"  onclick="selectTopupAmount(this)" style="padding:.75rem .5rem;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text);">PKR 5,000</button>
+        <button class="topup-amt-btn" data-amount="10000" onclick="selectTopupAmount(this)" style="padding:.75rem .5rem;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text);">PKR 10,000</button>
+        <button class="topup-amt-btn" data-amount="0"     onclick="selectTopupAmount(this);document.getElementById('stripeCustomAmt').focus()" style="padding:.75rem .5rem;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--accent);">Custom</button>
+      </div>
+      <input class="form-control" type="number" id="stripeCustomAmt" placeholder="Or enter custom amount (PKR)" min="100" max="50000">
+    </div>
+    <div class="fee-row"><span>Fee</span><strong style="color:#22a06b">FREE</strong></div>
+    <div class="fee-row"><span>Powered by</span><strong>Stripe 🔒</strong></div>
+    <p style="font-size:.78rem;color:var(--text-muted);margin:.75rem 0;line-height:1.6;">You'll be redirected to Stripe's secure checkout. After payment you'll return here automatically.</p>
+    <button class="btn-primary" style="margin-top:.5rem" onclick="openStripeTopup()">Continue to Payment →</button>
+    <button class="btn-outline" style="margin-top:.75rem" onclick="closeModal('stripeTopupModal')">Cancel</button>
+  </div>
+</div>

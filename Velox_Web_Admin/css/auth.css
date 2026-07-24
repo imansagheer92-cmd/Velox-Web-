@@ -1,0 +1,71 @@
+/* ══════════════════════════════════════
+   AUTH — login screen styles
+   ══════════════════════════════════════ */
+
+#login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #EDE8FF 0%, var(--bg) 60%);
+  padding: 1.5rem;
+}
+
+.login-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-logo h1 {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.login-logo h1 span {
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: .25rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.login-logo p {
+  font-size: .82rem;
+  color: var(--text-muted);
+  margin-top: .5rem;
+}
+
+.login-error {
+  background: rgba(229,62,62,.1);
+  border: 1px solid rgba(229,62,62,.3);
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+  font-size: .85rem;
+  color: var(--danger);
+  margin-bottom: 1rem;
+  display: none;
+}
+
+.login-error.show { display: block; }
+
+.login-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: .78rem;
+  color: var(--text-muted);
+}

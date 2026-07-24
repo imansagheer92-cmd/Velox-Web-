@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velox Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <!-- Apply theme before render to prevent flash -->
+  <script>
+    (function() {
+      if (localStorage.getItem('velox_admin_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="screens-root"></div>
+  <div id="modals-root"></div>
+
+  <!-- Auth loading overlay -->
+  <div id="auth-loader" style="position:fixed;inset:0;background:var(--bg,#f5f3ff);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;">
+    <div style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#6B3FC8;margin-bottom:1rem;">Velox <span style="font-weight:400;font-size:1rem;color:#888;">Admin</span></div>
+    <div style="width:36px;height:36px;border:3px solid #e4dcff;border-top-color:#6B3FC8;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+  </div>
+
+  <script type="module">
+    import { initializeApp }  from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import { getAuth }        from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+    import { getFirestore }   from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+    // Firebase web config is intentionally public — security is enforced
+    // by Firestore security rules and Firebase Auth, not by this key.
+    const firebaseConfig = {
+      apiKey:            "AIzaSyAoDNvkRdZki1jyIdvc-79dDB_nM3xONd8",
+      authDomain:        "velox-9c2e4.firebaseapp.com",
+      projectId:         "velox-9c2e4",
+      storageBucket:     "velox-9c2e4.firebasestorage.app",
+      messagingSenderId: "427726294489",
+      appId:             "1:427726294489:web:264bc59b91c4cee2331dc8"
+    };
+
+    const app   = initializeApp(firebaseConfig);
+    window.db   = getFirestore(app);
+    window.auth = getAuth(app);
+
+    await import('./js/bootstrap.js');
+  </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!-- ═══════════════════════ SPLASH ═══════════════════════ -->
+<section class="screen active" id="splash">
+  <div class="splash-logo">
+    <img src="logo_bg.png" alt="Velox" style="width:220px;height:auto;margin:0 auto 0.5rem;display:block;filter:drop-shadow(0 6px 20px rgba(139,111,216,.3));animation:floatLogo 3s ease-in-out infinite;">
+    <h1>Vel<span>ox</span></h1>
+    <p>PAKISTAN'S SMARTEST WALLET</p>
+  </div>
+  <div class="splash-tagline">
+    <h2>Send. Save. Spend.<br>All in one place.</h2>
+  </div>
+  <div class="splash-dots">
+    <span class="active"></span><span></span><span></span>
+  </div>
+  <div class="splash-btns">
+    <button class="btn-primary" onclick="showScreen('register')">Create Free Account</button>
+    <button class="btn-outline" onclick="showScreen('login')">Log In</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════ LOGIN ═══════════════════════ -->
+<section class="screen auth-screen" id="login">
+  <div class="auth-header">
+    <button class="back-btn" onclick="showScreen('splash')">←</button>
+    <div>
+      <div class="auth-title">Welcome back 👋</div>
+      <div class="auth-subtitle">Sign in to your Velox account</div>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Mobile Number / Email</label>
+    <div class="input-group">
+      <input class="form-control" id="loginPhone" type="text" placeholder="03XXXXXXXXX or email@example.com" oninput="validateLoginId('loginPhone','hintLoginPhone')">
+    </div>
+    <p class="field-hint" id="hintLoginPhone"></p>
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <div class="input-group">
+      <input class="form-control" id="loginPass" type="password" placeholder="Enter your password" oninput="validateLoginPass('loginPass','hintLoginPass')">
+      <span class="input-icon" onclick="togglePass('loginPass',this)">👁</span>
+    </div>
+    <p class="field-hint" id="hintLoginPass"></p>
+  </div>
+  <div style="text-align:right; margin-bottom:1.25rem;">
+    <a href="#" style="color:var(--accent); font-size:.85rem; text-decoration:none;" onclick="showScreen('forgotPass')">Forgot password?</a>
+  </div>
+  <button class="btn-primary" onclick="doLogin()">Sign In</button>
+  <div class="or-divider">or continue with</div>
+  <div class="social-login">
+    <button class="social-btn" onclick="showToast('Google login coming soon')">🔵 Google</button>
+    <button class="social-btn" onclick="showToast('Apple login coming soon')">🍎 Apple</button>
+  </div>
+  <div class="auth-switch">Don't have an account? <a onclick="showScreen('register')">Create one</a></div>
+</section>
+
+<!-- ═══════════════════════ REGISTER ═══════════════════════ -->
+<section class="screen auth-screen" id="register">
+  <div class="auth-header">
+    <button class="back-btn" onclick="showScreen('splash')">←</button>
+    <div>
+      <div class="auth-title">Create Account</div>
+      <div class="auth-subtitle">Step 1 of 4 · Personal Info</div>
+    </div>
+  </div>
+  <div class="progress-steps">
+    <span class="done"></span><span></span><span></span><span></span>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>First Name</label>
+      <input class="form-control" id="regFirst" type="text" placeholder="Ali" maxlength="30" oninput="validateName('regFirst','hintFirst')">
+      <p class="field-hint" id="hintFirst"></p>
+    </div>
+    <div class="form-group">
+      <label>Last Name</label>
+      <input class="form-control" id="regLast" type="text" placeholder="Hassan" maxlength="30" oninput="validateName('regLast','hintLast')">
+      <p class="field-hint" id="hintLast"></p>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Email Address</label>
+    <input class="form-control" id="regEmail" type="email" placeholder="ali@example.com" maxlength="80" oninput="validateEmail('regEmail','hintEmail')">
+    <p class="field-hint" id="hintEmail"></p>
+  </div>
+  <div class="form-group">
+    <label>Mobile Number <span style="color:var(--text-muted);font-size:.75rem;font-weight:400;">(03XXXXXXXXX)</span></label>
+    <input class="form-control" id="regPhone" type="tel" placeholder="03001234567" maxlength="11" oninput="validatePhone('regPhone','hintPhone')">
+    <p class="field-hint" id="hintPhone"></p>
+  </div>
+  <div class="form-group">
+    <label>Date of Birth <span style="color:var(--text-muted);font-size:.75rem;font-weight:400;">(must be 18+)</span></label>
+    <input class="form-control" id="regDob" type="date" onchange="validateDob('regDob','hintDob')">
+    <p class="field-hint" id="hintDob"></p>
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <div class="input-group">
+      <input class="form-control" id="regPass" type="password" placeholder="Min 8 chars, number & symbol" maxlength="64" oninput="validatePassword('regPass','hintPass','strengthBar')">
+      <span class="input-icon" onclick="togglePass('regPass',this)">👁</span>
+    </div>
+    <div style="height:4px; border-radius:2px; background:var(--border); margin-top:.5rem; overflow:hidden;">
+      <div id="strengthBar" style="height:100%; width:0; border-radius:2px; transition:width .3s,background .3s;"></div>
+    </div>
+    <p class="field-hint" id="hintPass"></p>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="terms">
+    <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+  </div>
+  <button class="btn-primary" style="margin-top:1rem" onclick="goToEmailVerify()">Continue →</button>
+  <div class="auth-switch">Already have an account? <a onclick="showScreen('login')">Sign in</a></div>
+</section>
+
+<!-- ═══════════════════════ EMAIL OTP ═══════════════════════ -->
+<section class="screen auth-screen" id="emailVerify">
+  <div class="auth-header">
+    <button class="back-btn" onclick="showScreen('register')">←</button>
+    <div>
+      <div class="auth-title">Verify Email 📧</div>
+      <div class="auth-subtitle">Step 2 of 4 · Email Verification</div>
+    </div>
+  </div>
+  <div class="progress-steps">
+    <span class="done"></span><span class="done"></span><span></span><span></span>
+  </div>
+  <p style="color:var(--text-muted); font-size:.9rem; margin-bottom:1.5rem; line-height:1.6;">
+    We've sent a 6-digit OTP to <strong style="color:var(--text)" id="emailDisplay">your email</strong>.<br>Enter it below to continue.
+  </p>
+  <div class="pin-inputs">
+    <input class="pin-input" maxlength="1" type="text" oninput="nextPin(this)" id="otp1">
+    <input class="pin-input" maxlength="1" type="text" oninput="nextPin(this)" id="otp2">
+    <input class="pin-input" maxlength="1" type="text" oninput="nextPin(this)" id="otp3">
+    <input class="pin-input" maxlength="1" type="text" oninput="nextPin(this)" id="otp4">
+    <input class="pin-input" maxlength="1" type="text" oninput="nextPin(this)" id="otp5">
+    <input class="pin-input" maxlength="1" type="text" oninput="nextPin(this)" id="otp6">
+  </div>
+  <div class="otp-section">
+    <p>Didn't receive the code? <span id="resendTimer">Resend in 30s</span></p>
+    <button class="otp-resend" id="resendBtn" style="display:none" onclick="resendOTP()">Resend OTP</button>
+  </div>
+  <p style="font-size:.78rem; color:var(--text-muted); background:var(--surface2); border:1px solid var(--border); padding:.75rem 1rem; border-radius:10px; margin-bottom:1.5rem;">
+    💡 Check your email inbox for the 6-digit OTP sent by Velox.
+  </p>
+  <button class="btn-primary" onclick="verifyOTP()">Verify & Continue →</button>
+</section>
+
+<!-- ═══════════════════════ CNIC VERIFY ═══════════════════════ -->
+<section class="screen auth-screen" id="cnicVerify">
+  <div class="auth-header">
+    <button class="back-btn" onclick="showScreen('emailVerify')">←</button>
+    <div>
+      <div class="auth-title">CNIC Verification 🪪</div>
+      <div class="auth-subtitle">Step 3 of 4 · Identity Verification</div>
+    </div>
+  </div>
+  <div class="progress-steps">
+    <span class="done"></span><span class="done"></span><span class="done"></span><span></span>
+  </div>
+  <p style="color:var(--text-muted); font-size:.9rem; margin-bottom:1.5rem; line-height:1.6;">
+    As per SBP regulations, we're required to verify your CNIC for financial services.
+  </p>
+  <div class="form-group">
+    <label>CNIC Number</label>
+    <input class="form-control" id="cnicNum" type="text" placeholder="XXXXX-XXXXXXX-X" maxlength="15" oninput="formatCNIC(this)">
+  </div>
+  <div class="form-group">
+    <label>CNIC Issue Date</label>
+    <input class="form-control" id="cnicIssue" type="date">
+  </div>
+  <div class="form-group">
+    <label>CNIC Expiry Date</label>
+    <input class="form-control" id="cnicExpiry" type="date">
+  </div>
+  <p style="font-size:.85rem; color:var(--text-muted); margin-bottom:1rem; font-weight:600;">Upload CNIC Images</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+    <div id="cnicFront" onclick="document.getElementById('cnicFrontInput').click()" style="background:var(--surface); border:2px dashed var(--border); border-radius:14px; padding:1.5rem 1rem; text-align:center; cursor:pointer; transition:border-color .2s; overflow:hidden; position:relative;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="if(!document.getElementById('cnicFrontInput').files.length) this.style.borderColor='var(--border)'">
+      <input type="file" id="cnicFrontInput" accept="image/*" style="display:none" onchange="handleCNICUpload(this,'cnicFront','cnicFrontLabel','cnicFrontPreview')">
+      <img id="cnicFrontPreview" src="" alt="" style="display:none; width:100%; height:80px; object-fit:cover; border-radius:8px; margin-bottom:.5rem;">
+      <div id="cnicFrontIcon" style="font-size:2rem; margin-bottom:.5rem;">📷</div>
+      <p style="font-size:.75rem; color:var(--text-muted)" id="cnicFrontLabel">Front Side</p>
+    </div>
+    <div id="cnicBack" onclick="document.getElementById('cnicBackInput').click()" style="background:var(--surface); border:2px dashed var(--border); border-radius:14px; padding:1.5rem 1rem; text-align:center; cursor:pointer; transition:border-color .2s; overflow:hidden; position:relative;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="if(!document.getElementById('cnicBackInput').files.length) this.style.borderColor='var(--border)'">
+      <input type="file" id="cnicBackInput" accept="image/*" style="display:none" onchange="handleCNICUpload(this,'cnicBack','cnicBackLabel','cnicBackPreview')">
+      <img id="cnicBackPreview" src="" alt="" style="display:none; width:100%; height:80px; object-fit:cover; border-radius:8px; margin-bottom:.5rem;">
+      <div id="cnicBackIcon" style="font-size:2rem; margin-bottom:.5rem;">📷</div>
+      <p style="font-size:.75rem; color:var(--text-muted)" id="cnicBackLabel">Back Side</p>
+    </div>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" id="cnicConsent">
+    <span>I consent to Velox verifying my CNIC with NADRA for identity verification.</span>
+  </div>
+  <button class="btn-primary" style="margin-top:1rem" onclick="verifyCNIC()">Submit for Verification →</button>
+</section>
+
+<!-- ═══════════════════════ SET PIN ═══════════════════════ -->
+<section class="screen auth-screen" id="setPin">
+  <div class="auth-header">
+    <button class="back-btn" onclick="showScreen('cnicVerify')">←</button>
+    <div>
+      <div class="auth-title">Set Transaction PIN 🔐</div>
+      <div class="auth-subtitle">Step 4 of 4 · Security Setup</div>
+    </div>
+  </div>
+  <div class="progress-steps">
+    <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span>
+  </div>
+  <p style="color:var(--text-muted); font-size:.9rem; margin-bottom:1.5rem; line-height:1.6;">
+    Set a 4-digit PIN for authorizing payments. Never share this with anyone.
+  </p>
+  <p style="font-size:.85rem; font-weight:600; margin-bottom:.75rem;">Enter PIN</p>
+  <div class="pin-inputs" style="justify-content:center; gap:1rem;">
+    <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="pin1">
+    <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="pin2">
+    <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="pin3">
+    <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="pin4">
+  </div>
+  <p style="font-size:.85rem; font-weight:600; margin:.75rem 0;">Confirm PIN</p>
+  <div class="pin-inputs" style="justify-content:center; gap:1rem;">
+    <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpin1">
+    <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpin2">
+    <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpin3">
+    <input class="pin-input" maxlength="1" type="password" oninput="nextPin(this)" id="cpin4">
+  </div>
+  <div style="background:var(--surface); border-radius:12px; padding:1rem; margin:1rem 0;">
+    <p style="font-size:.82rem; color:var(--text-muted); line-height:1.6;">⚠️ <strong style="color:var(--warning)">PIN Tips:</strong> Avoid obvious pins like 1234 or your birth year. Never share your PIN.</p>
+  </div>
+  <button class="btn-primary" onclick="confirmPin()">Create Account 🎉</button>
+</section>
+
+<!-- ═══════════════════════ SUCCESS ═══════════════════════ -->
+<section class="screen auth-screen" id="successScreen" style="align-items:center; justify-content:center; text-align:center;">
+  <div class="success-icon">🎉</div>
+  <h2 style="font-family:var(--font-head); font-size:1.75rem; font-weight:800;">Account Created!</h2>
+  <p style="color:var(--text-muted); margin:.75rem 0 2rem; line-height:1.6; max-width:280px;">Welcome to Velox! Your account is ready. Start sending money instantly.</p>
+  <div style="background:var(--surface); border-radius:16px; padding:1.25rem; width:100%; max-width:320px; margin-bottom:2rem; text-align:left;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;"><span style="color:var(--text-muted); font-size:.85rem;">Account ID</span><strong style="font-size:.85rem;" id="successAccId">VX-XXXXX</strong></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;"><span style="color:var(--text-muted); font-size:.85rem;">Account Level</span><span class="tag-verified">✓ Level 1</span></div>
+    <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted); font-size:.85rem;">Monthly Limit</span><strong style="font-size:.85rem;">PKR 50,000</strong></div>
+  </div>
+  <button class="btn-primary" style="width:100%; max-width:320px;" onclick="goToDashboard()">Start Using Velox →</button>
+</section>
+
+<!-- ═══════════════════════ FORGOT PASSWORD ═══════════════════════ -->
+<section class="screen auth-screen" id="forgotPass">
+  <div class="auth-header">
+    <button class="back-btn" onclick="showScreen('login')">←</button>
+    <div>
+      <div class="auth-title">Reset Password</div>
+      <div class="auth-subtitle">We'll email you a reset link</div>
+    </div>
+  </div>
+
+  <div id="forgotFormView">
+    <div class="form-group">
+      <label>Email Address</label>
+      <input class="form-control" id="forgotId" type="email" placeholder="email@example.com"
+        oninput="validateForgotEmail()" autocomplete="email" inputmode="email">
+      <p class="field-hint" id="hintForgotId"></p>
+    </div>
+    <button class="btn-primary" id="forgotSubmitBtn" onclick="doForgotPass()">Send Reset Link</button>
+    <p style="text-align:center;margin-top:1rem;font-size:.85rem;color:var(--text-muted);">
+      Remembered it? <a href="#" style="color:var(--accent);text-decoration:none;" onclick="showScreen('login')">Back to Login</a>
+    </p>
+  </div>
+
+  <div id="forgotSuccessView" style="display:none;text-align:center;padding:1rem 0;">
+    <div style="font-size:3rem;margin-bottom:1rem;">📧</div>
+    <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Check your inbox</h3>
+    <p style="color:var(--text-muted);font-size:.9rem;line-height:1.6;margin-bottom:1.5rem;">
+      We sent a password reset link to<br>
+      <strong id="forgotSentEmail" style="color:var(--text);"></strong>
+    </p>
+    <p style="color:var(--text-muted);font-size:.82rem;margin-bottom:1.5rem;">
+      Click the link in the email to choose a new password.<br>The link expires in 1 hour.
+    </p>
+    <button class="btn-primary" style="margin-bottom:.75rem;" onclick="showScreen('login')">Back to Login</button>
+    <br>
+    <button class="btn-outline" id="forgotResendBtn" onclick="doForgotPass(true)" style="font-size:.85rem;">Resend email</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════ DASHBOARD ═══════════════════════ -->
+<section class="screen" id="dashboard">
+  <div class="dash-header">
+    <div class="dash-top">
+      <div class="user-greet">
+        <h3 id="dashGreeting">Good morning, <span id="dashName">Ali</span> 👋</h3>
+        <p id="dashDateTime">Thursday, 12 March 2026</p>
+      </div>
+      <button class="dash-notif" onclick="showScreen('notifications')">
+        🔔<span class="notif-badge"></span>
+      </button>
+    </div>
+    <div class="balance-card">
+      <div class="balance-label">Available Balance</div>
+      <div class="balance-amount" id="balanceDisplay">PKR 0.00</div>
+      <div class="balance-sub">Acc: VX-2026-<span id="dashAccNum">84721</span> · <span class="tag-verified" style="background:rgba(255,255,255,.15); color:white; border:none;">✓ Verified</span></div>
+    </div>
+  </div>
+  <div class="quick-actions">
+    <div class="section-title">Quick Actions</div>
+    <div class="qa-grid">
+      <div class="qa-item" onclick="openModal('veloxTransferModal')"><div class="qa-icon">📤</div><div class="qa-label">Velox Transfer</div></div>
+      <div class="qa-item" onclick="openModal('bankTransferModal')"><div class="qa-icon">🏦</div><div class="qa-label">Bank Transfer</div></div>
+      <div class="qa-item" onclick="openModal('walletTransferModal')"><div class="qa-icon">📲</div><div class="qa-label">Wallet Transfer</div></div>
+      <div class="qa-item" onclick="openModal('topupModal')"><div class="qa-icon">📱</div><div class="qa-label">Mobile Top-up</div></div>
+      <div class="qa-item" onclick="openModal('billModal')"><div class="qa-icon">🧾</div><div class="qa-label">Pay Bills</div></div>
+      <div class="qa-item" onclick="openModal('requestModal')"><div class="qa-icon">📥</div><div class="qa-label">Request</div></div>
+      <div class="qa-item" onclick="openModal('saveModal')"><div class="qa-icon">💰</div><div class="qa-label">Save</div></div>
+      <div class="qa-item" onclick="openModal('stripeTopupModal')"><div class="qa-icon">💳</div><div class="qa-label">Top-up</div></div>
+    </div>
+  </div>
+  <div class="recent-section">
+    <div class="section-title">Recent Transactions <a onclick="showScreen('history')">See all</a></div>
+    <div class="txn-list" id="txnList"></div>
+  </div>
+  <div class="dash-pad"></div>
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab('dashboard',this)"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+    <div class="nav-item" onclick="switchTab('services',this)"><div class="nav-icon">⚡</div><div class="nav-label">Services</div></div>
+    <div class="nav-item" onclick="switchTab('history',this)"><div class="nav-icon">📋</div><div class="nav-label">History</div></div>
+    <div class="nav-item" onclick="switchTab('profile',this)"><div class="nav-icon">👤</div><div class="nav-label">Profile</div></div>
+  </nav>
+</section>
+
+<!-- ═══════════════════════ SERVICES ═══════════════════════ -->
+<section class="screen" id="services">
+  <div style="padding:2.5rem 1.5rem 1rem; background:linear-gradient(160deg,#E8E0FF,var(--bg));">
+    <h2 style="font-family:var(--font-head); font-size:1.5rem; font-weight:800;">Services ⚡</h2>
+    <p style="color:var(--text-muted); font-size:.85rem; margin-top:.3rem;">Everything you need, in one place</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" onclick="openModal('veloxTransferModal')"><div class="service-icon">📤</div><div class="service-name">Velox Transfer</div><div class="service-desc">Send to any Velox user</div></div>
+    <div class="service-card" onclick="openModal('bankTransferModal')"><div class="service-icon">🏦</div><div class="service-name">Bank Transfer</div><div class="service-desc">IBFT to any bank account</div></div>
+    <div class="service-card" onclick="openModal('walletTransferModal')"><div class="service-icon">📲</div><div class="service-name">Wallet Transfer</div><div class="service-desc">Easypaisa, JazzCash & more</div></div>
+    <div class="service-card" onclick="openModal('billModal')"><div class="service-icon">💡</div><div class="service-name">Utility Bills</div><div class="service-desc">WAPDA, Gas, Water & more</div></div>
+    <div class="service-card" onclick="openModal('topupModal')"><div class="service-icon">📱</div><div class="service-name">Mobile Top-up</div><div class="service-desc">All networks · Instant</div></div>
+    <div class="service-card" onclick="openModal('loanModal')"><div class="service-icon">🏷️</div><div class="service-name">Nano Loans</div><div class="service-desc">Quick cash up to PKR 50K</div></div>
+    <div class="service-card" onclick="openModal('insuranceModal')"><div class="service-icon">🛡️</div><div class="service-name">Insurance</div><div class="service-desc">Health & life plans</div></div>
+    <div class="service-card" onclick="openModal('dthModal')"><div class="service-icon">📺</div><div class="service-name">DTH / Cable</div><div class="service-desc">Nayatel, StarzPlay & more</div></div>
+    <div class="service-card" onclick="openModal('shopModal')"><div class="service-icon">🛍️</div><div class="service-name">SwiftShop</div><div class="service-desc">Pay & get cashback</div></div>
+    <div class="service-card" onclick="openModal('donationModal')"><div class="service-icon">🤲</div><div class="service-name">Donations</div><div class="service-desc">Edhi, Saylani & more</div></div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="switchTab('dashboard',this)"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+    <div class="nav-item active" onclick="switchTab('services',this)"><div class="nav-icon">⚡</div><div class="nav-label">Services</div></div>
+    <div class="nav-item" onclick="switchTab('history',this)"><div class="nav-icon">📋</div><div class="nav-label">History</div></div>
+    <div class="nav-item" onclick="switchTab('profile',this)"><div class="nav-icon">👤</div><div class="nav-label">Profile</div></div>
+  </nav>
+</section>
+
+<!-- ═══════════════════════ HISTORY ═══════════════════════ -->
+<section class="screen" id="history">
+  <div style="padding:2.5rem 1.5rem 1rem; background:linear-gradient(160deg,#E8E0FF,var(--bg));">
+    <h2 style="font-family:var(--font-head); font-size:1.5rem; font-weight:800;">Transactions 📋</h2>
+    <p style="color:var(--text-muted); font-size:.85rem; margin-top:.3rem;">Your complete transaction history</p>
+  </div>
+  <div class="history-filter">
+    <div class="filter-chip active" onclick="filterTxn('all',this)">All</div>
+    <div class="filter-chip" onclick="filterTxn('send',this)">Sent</div>
+    <div class="filter-chip" onclick="filterTxn('received',this)">Received</div>
+    <div class="filter-chip" onclick="filterTxn('bill',this)">Bills</div>
+    <div class="filter-chip" onclick="filterTxn('topup',this)">Top-ups</div>
+  </div>
+  <div class="history-list" id="historyList"></div>
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="switchTab('dashboard',this)"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+    <div class="nav-item" onclick="switchTab('services',this)"><div class="nav-icon">⚡</div><div class="nav-label">Services</div></div>
+    <div class="nav-item active" onclick="switchTab('history',this)"><div class="nav-icon">📋</div><div class="nav-label">History</div></div>
+    <div class="nav-item" onclick="switchTab('profile',this)"><div class="nav-icon">👤</div><div class="nav-label">Profile</div></div>
+  </nav>
+</section>
+
+<!-- ═══════════════════════ PROFILE ═══════════════════════ -->
+<section class="screen" id="profile">
+  <div class="profile-header">
+    <div class="profile-avatar" id="profileAvatar">AH</div>
+    <div class="profile-name" id="profileName">Ali Hassan</div>
+    <div class="profile-num" id="profilePhone">+92 300 1234567</div>
+    <div class="profile-badge">✓ KYC Verified · Level 1</div>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; padding:1.25rem 1.5rem; background:linear-gradient(160deg,#E8E0FF,var(--bg));">
+    <div style="background:var(--surface); border-radius:14px; padding:1rem; text-align:center;"><div data-stat="txn-count" style="font-family:var(--font-head); font-weight:800; font-size:1.1rem; color:var(--accent)">0</div><div style="font-size:.72rem; color:var(--text-muted); margin-top:.2rem;">Transactions</div></div>
+    <div style="background:var(--surface); border-radius:14px; padding:1rem; text-align:center;"><div data-stat="reward-points" style="font-family:var(--font-head); font-weight:800; font-size:1.1rem; color:var(--warning)">0</div><div style="font-size:.72rem; color:var(--text-muted); margin-top:.2rem;">Reward Points</div></div>
+    <div style="background:var(--surface); border-radius:14px; padding:1rem; text-align:center;"><div style="font-family:var(--font-head); font-weight:800; font-size:1.1rem; color:var(--accent)">50K</div><div style="font-size:.72rem; color:var(--text-muted); margin-top:.2rem;">Monthly Limit</div></div>
+  </div>
+  <div class="menu-section-label">Account</div>
+  <div class="menu-list">
+    <div class="menu-item" onclick="openPersonalInfo()"><div class="menu-item-icon">👤</div><div class="menu-item-text"><strong>Personal Info</strong><span>Name, CNIC, Date of Birth</span></div><div class="menu-item-arrow">›</div></div>
+    <div class="menu-item" onclick="openModal('linkedBanksModal')"><div class="menu-item-icon">🏦</div><div class="menu-item-text"><strong>Linked Bank Accounts</strong><span>Manage connected banks</span></div><div class="menu-item-arrow">›</div></div>
+    <div class="menu-item" onclick="openVirtualCard()"><div class="menu-item-icon">💳</div><div class="menu-item-text"><strong>Debit / Virtual Card</strong><span>Manage your Velox card</span></div><div class="menu-item-arrow">›</div></div>
+    <div style="font-size:.75rem; color:var(--text-muted); letter-spacing:.08em; text-transform:uppercase; padding:.5rem 0 .25rem;">Security</div>
+    <div class="menu-item" onclick="openModal('changePinModal')"><div class="menu-item-icon">🔐</div><div class="menu-item-text"><strong>Change Transaction PIN</strong><span>Update your 4-digit PIN</span></div><div class="menu-item-arrow">›</div></div>
+    <div class="menu-item" onclick="openModal('biometricModal')"><div class="menu-item-icon">🫆</div><div class="menu-item-text"><strong>Biometric Authentication</strong><span>Face ID / Fingerprint</span></div><div class="menu-item-arrow">›</div></div>
+    <div class="menu-item" onclick="openModal('twoFAModal')"><div class="menu-item-icon">🛡️</div><div class="menu-item-text"><strong>Two-Factor Authentication</strong><span>Extra login security</span></div><div class="menu-item-arrow">›</div></div>
+    <div style="font-size:.75rem; color:var(--text-muted); letter-spacing:.08em; text-transform:uppercase; padding:.5rem 0 .25rem;">Appearance</div>
+    <div class="menu-item" onclick="toggleDarkMode(this)">
+      <div class="menu-item-icon" id="darkModeIcon">🌙</div>
+      <div class="menu-item-text"><strong>Dark Mode</strong><span id="darkModeLabel">Switch to dark theme</span></div>
+      <div style="margin-left:auto;">
+        <div id="darkModeSlider" style="width:44px;height:24px;background:var(--border);border-radius:12px;position:relative;transition:background .3s;cursor:pointer;">
+          <div id="darkModeKnob" style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:transform .3s;box-shadow:0 1px 4px rgba(0,0,0,.2);"></div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:.75rem; color:var(--text-muted); letter-spacing:.08em; text-transform:uppercase; padding:.5rem 0 .25rem;">Support</div>
+    <div class="menu-item" onclick="openModal('liveChatModal')"><div class="menu-item-icon">💬</div><div class="menu-item-text"><strong>Live Chat Support</strong><span>24/7 help from our team</span></div><div class="menu-item-arrow">›</div></div>
+    <div class="menu-item" onclick="openModal('helpModal')"><div class="menu-item-icon">❓</div><div class="menu-item-text"><strong>Help Center</strong><span>FAQs and guides</span></div><div class="menu-item-arrow">›</div></div>
+    <div class="menu-item" style="border:1.5px solid var(--danger);" onclick="doLogout()"><div class="menu-item-icon">🚪</div><div class="menu-item-text"><strong style="color:var(--danger)">Log Out</strong><span>You will need to log in again</span></div></div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="switchTab('dashboard',this)"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+    <div class="nav-item" onclick="switchTab('services',this)"><div class="nav-icon">⚡</div><div class="nav-label">Services</div></div>
+    <div class="nav-item" onclick="switchTab('history',this)"><div class="nav-icon">📋</div><div class="nav-label">History</div></div>
+    <div class="nav-item active" onclick="switchTab('profile',this)"><div class="nav-icon">👤</div><div class="nav-label">Profile</div></div>
+  </nav>
+</section>
+
+<!-- ═══════════════════════ NOTIFICATIONS ═══════════════════════ -->
+<section class="screen auth-screen" id="notifications">
+  <div class="auth-header">
+    <button class="back-btn" onclick="showScreen('dashboard')">←</button>
+    <div><div class="auth-title">Notifications 🔔</div></div>
+  </div>
+  <div class="notif-list" id="notifList">
+    <p style="color:var(--text-muted);font-size:.85rem;padding:1rem 0;">No notifications yet.</p>
+  </div>
+</section>

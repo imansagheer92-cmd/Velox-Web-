@@ -1,0 +1,355 @@
+<!-- ═══════════════════════ LOGIN ═══════════════════════ -->
+<div id="login">
+  <div class="login-card">
+    <div class="login-logo">
+      <h1>Velox <span>Admin Panel</span></h1>
+      <p>Authorised personnel only</p>
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input class="form-control" id="loginEmail" type="email" placeholder="admin@velox.pk" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input class="form-control" id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password">
+    </div>
+    <button class="btn-primary" id="loginBtn" onclick="doLogin()">Sign In</button>
+    <div class="login-footer">Velox Admin · Secure Access Only</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ APP SHELL ═══════════════════════ -->
+<div id="app-shell" style="display:none;">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">Velox <span>Admin</span></div>
+      <div class="sidebar-admin-info">
+        <strong id="sidebarEmail">admin@velox.pk</strong>
+        <span class="sidebar-role-badge super-admin" id="sidebarRoleBadge">Super Admin</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-link active" data-section="dashboard" onclick="showSection('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </div>
+      <div class="nav-link" data-section="users" onclick="showSection('users')">
+        <span class="nav-icon">👥</span> Users
+      </div>
+      <div class="nav-link" data-section="transactions" onclick="showSection('transactions')">
+        <span class="nav-icon">💸</span> Transactions
+      </div>
+      <div class="nav-link" data-section="loans" onclick="showSection('loans')">
+        <span class="nav-icon">🏷️</span> Loans
+      </div>
+      <div class="nav-link" data-section="insurance" onclick="showSection('insurance')">
+        <span class="nav-icon">🛡️</span> Insurance
+      </div>
+      <div class="nav-link" data-section="savings" onclick="showSection('savings')">
+        <span class="nav-icon">💰</span> Savings
+      </div>
+      <div class="nav-link" data-section="auditlog" onclick="showSection('auditlog')">
+        <span class="nav-icon">📋</span> Audit Log
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="theme-toggle" onclick="toggleDarkMode()">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </div>
+      <button class="btn-secondary btn-sm" onclick="doLogout()">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="section active" id="dashboard">
+      <div class="section-header">
+        <h2>Dashboard 📊</h2>
+        <p>Platform overview and key metrics</p>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card"><div class="kpi-label">Total Users</div><div class="kpi-value" id="kpiUsers">—</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Balance</div><div class="kpi-value" id="kpiBalance">—</div><div class="kpi-sub">PKR across all wallets</div></div>
+        <div class="kpi-card"><div class="kpi-label">Transactions</div><div class="kpi-value" id="kpiTxnCount">—</div></div>
+        <div class="kpi-card"><div class="kpi-label">Txn Volume</div><div class="kpi-value" id="kpiTxnVolume">—</div><div class="kpi-sub">PKR total</div></div>
+        <div class="kpi-card"><div class="kpi-label">Active Loans</div><div class="kpi-value" id="kpiLoans">—</div></div>
+        <div class="kpi-card"><div class="kpi-label">Active Insurance</div><div class="kpi-value" id="kpiInsurance">—</div></div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="card-title">Recent Activity</div>
+          <div class="activity-feed" id="recentFeed">
+            <div class="empty-state"><div class="empty-icon">⏳</div>Loading...</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Transaction Types</div>
+          <div class="chart-bars" id="typeChart">
+            <div class="empty-state"><div class="empty-icon">⏳</div>Loading...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ USERS ═══ -->
+    <div class="section" id="users">
+      <div class="section-header">
+        <h2>Users 👥</h2>
+        <p>All registered Velox wallet accounts</p>
+      </div>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <input class="form-control" id="userSearch" type="text" placeholder="Search by name, email or phone…" oninput="searchUsers(this.value)">
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Balance (PKR)</th>
+                <th>Created</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="6" class="empty-state">Loading users…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="usersPaginationInfo">—</span>
+          <div class="pagination-controls">
+            <button class="page-btn" id="usersPrevBtn" onclick="usersChangePage(-1)" disabled>← Prev</button>
+            <button class="page-btn" id="usersNextBtn" onclick="usersChangePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TRANSACTIONS ═══ -->
+    <div class="section" id="transactions">
+      <div class="section-header">
+        <h2>Transactions 💸</h2>
+        <p>All transactions across all users</p>
+      </div>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <input class="form-control" id="txnRefSearch" type="text" placeholder="Search by reference…" oninput="searchByRef(this.value)">
+          <select class="form-control" id="txnTypeFilter" onchange="applyTxnFilters()" style="width:auto;min-width:130px;">
+            <option value="">All Types</option>
+            <option value="send">Send</option>
+            <option value="topup">Top-up</option>
+            <option value="bill">Bill</option>
+            <option value="add">Add Money</option>
+            <option value="cashout">Cash Out</option>
+            <option value="donate">Donate</option>
+            <option value="loan">Loan</option>
+          </select>
+          <input class="form-control" id="txnDateFrom" type="date" onchange="applyTxnFilters()" style="width:auto;">
+          <input class="form-control" id="txnDateTo" type="date" onchange="applyTxnFilters()" style="width:auto;">
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>User</th>
+                <th>Type</th>
+                <th>Label</th>
+                <th>Amount (PKR)</th>
+                <th>Date</th>
+                <th>Flagged</th>
+              </tr>
+            </thead>
+            <tbody id="txnTableBody">
+              <tr><td colspan="7" class="empty-state">Loading transactions…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="txnPaginationInfo">—</span>
+          <div class="pagination-controls">
+            <button class="page-btn" id="txnPrevBtn" onclick="txnChangePage(-1)" disabled>← Prev</button>
+            <button class="page-btn" id="txnNextBtn" onclick="txnChangePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LOANS ═══ -->
+    <div class="section" id="loans">
+      <div class="section-header">
+        <h2>Loans 🏷️</h2>
+        <p>Nano loan portfolio across all users</p>
+      </div>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <select class="form-control" id="loanStatusFilter" onchange="filterLoansByStatus(this.value)" style="width:auto;min-width:140px;">
+            <option value="">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="repaid">Repaid</option>
+            <option value="defaulted">Defaulted</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>User</th>
+                <th>Amount (PKR)</th>
+                <th>Tenure</th>
+                <th>EMI (PKR)</th>
+                <th>Total Payable</th>
+                <th>Status</th>
+                <th>Disbursed</th>
+              </tr>
+            </thead>
+            <tbody id="loansTableBody">
+              <tr><td colspan="8" class="empty-state">Loading loans…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="loansPaginationInfo">—</span>
+          <div class="pagination-controls">
+            <button class="page-btn" id="loansPrevBtn" onclick="loansChangePage(-1)" disabled>← Prev</button>
+            <button class="page-btn" id="loansNextBtn" onclick="loansChangePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ INSURANCE ═══ -->
+    <div class="section" id="insurance">
+      <div class="section-header">
+        <h2>Insurance 🛡️</h2>
+        <p>All insurance policies across all users</p>
+      </div>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <select class="form-control" id="insStatusFilter" onchange="filterInsuranceByStatus(this.value)" style="width:auto;min-width:140px;">
+            <option value="">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="expired">Expired</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>User</th>
+                <th>Plan</th>
+                <th>Premium (PKR/mo)</th>
+                <th>Status</th>
+                <th>Next Due</th>
+              </tr>
+            </thead>
+            <tbody id="insTableBody">
+              <tr><td colspan="6" class="empty-state">Loading insurance…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="insPaginationInfo">—</span>
+          <div class="pagination-controls">
+            <button class="page-btn" id="insPrevBtn" onclick="insChangePage(-1)" disabled>← Prev</button>
+            <button class="page-btn" id="insNextBtn" onclick="insChangePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SAVINGS ═══ -->
+    <div class="section" id="savings">
+      <div class="section-header">
+        <h2>Savings 💰</h2>
+        <p>Savings vault overview across all users</p>
+      </div>
+      <div class="savings-kpi-row">
+        <div class="kpi-card"><div class="kpi-label">Total Savings Balance</div><div class="kpi-value" id="kpiSavingsTotal">—</div><div class="kpi-sub">PKR under management</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Accrued Profit</div><div class="kpi-value" id="kpiSavingsProfit">—</div><div class="kpi-sub">PKR profit earned</div></div>
+      </div>
+      <div class="table-card">
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Savings Balance (PKR)</th>
+                <th>Accrued Profit (PKR)</th>
+                <th>Auto-Save</th>
+                <th>Last Updated</th>
+              </tr>
+            </thead>
+            <tbody id="savingsTableBody">
+              <tr><td colspan="5" class="empty-state">Loading savings…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="savingsPaginationInfo">—</span>
+          <div class="pagination-controls">
+            <button class="page-btn" id="savingsPrevBtn" onclick="savingsChangePage(-1)" disabled>← Prev</button>
+            <button class="page-btn" id="savingsNextBtn" onclick="savingsChangePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ AUDIT LOG ═══ -->
+    <div class="section" id="auditlog">
+      <div class="section-header">
+        <h2>Audit Log 📋</h2>
+        <p>Immutable record of all admin actions</p>
+      </div>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <input class="form-control" id="auditAdminFilter" type="text" placeholder="Filter by Admin UID…" oninput="applyAuditFilters()">
+          <input class="form-control" id="auditDateFrom" type="date" onchange="applyAuditFilters()" style="width:auto;">
+          <input class="form-control" id="auditDateTo" type="date" onchange="applyAuditFilters()" style="width:auto;">
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Admin UID</th>
+                <th>Action</th>
+                <th>Target Collection</th>
+                <th>Target Doc ID</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr><td colspan="5" class="empty-state">Loading audit log…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="auditPaginationInfo">—</span>
+          <div class="pagination-controls">
+            <button class="page-btn" id="auditPrevBtn" onclick="auditChangePage(-1)" disabled>← Prev</button>
+            <button class="page-btn" id="auditNextBtn" onclick="auditChangePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
